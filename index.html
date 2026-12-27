@@ -269,10 +269,19 @@
         .section-divider{border:none;border-top:1px dashed var(--cream-dark);margin:20px 0}
         .backup-tools{display:flex;gap:10px;flex-wrap:wrap}
 
-        /* ── 精美双页摊开手账本（翻页视图）── */
-        .book-view-container{display:none;flex-direction:column;align-items:center;padding:4px 0 24px;animation:fadeIn 0.35s ease}
+        /* ── 全屏沉浸式双页摊开手账本（翻页视图）── */
+        body.book-immersive{overflow:hidden}
+        .book-view-container{display:none;position:fixed;inset:0;z-index:150;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 28px 22px;overflow-y:auto;background:radial-gradient(ellipse at 50% 25%,#FBF5EA 0%,#EFE2CE 58%,#DFCCB1 100%);animation:fadeIn 0.3s ease}
+        body.dark-mode .book-view-container{background:radial-gradient(ellipse at 50% 25%,#332B24 0%,#231C17 62%,#16110E 100%)}
         .book-view-container.active{display:flex}
-        .book-style-bar{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;background:var(--paper);border:1px solid var(--cream-dark);border-radius:14px;box-shadow:0 2px 10px var(--shadow)}
+        .book-style-bar{width:100%;max-width:1140px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:9px 14px;background:rgba(255,254,249,0.86);backdrop-filter:blur(8px);border:1px solid var(--cream-dark);border-radius:14px;box-shadow:0 4px 16px var(--shadow);flex-shrink:0}
+        body.dark-mode .book-style-bar{background:rgba(42,36,31,0.86)}
+        .book-back-btn{padding:5px 12px;border-radius:999px;border:1.5px solid var(--cream-dark);background:var(--cream);color:var(--ink);font-size:0.82em;font-weight:600;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:4px}
+        .book-back-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+        .book-month-switch{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--cream-dark);border-radius:999px;padding:2px 8px}
+        .book-month-switch button{border:none;background:none;color:var(--ink-light);cursor:pointer;font-size:0.85em;padding:2px 5px;border-radius:50%}
+        .book-month-switch button:hover{color:var(--accent-deep);background:var(--accent-soft)}
+        .book-month-label{font-family:'Ma Shan Zheng',cursive;font-size:1.15em;color:var(--ink);min-width:92px;text-align:center}
         .book-style-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78em;color:var(--ink-light)}
         .cover-swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;box-shadow:inset 0 1px 2px rgba(255,255,255,0.35),0 1px 4px rgba(0,0,0,0.2)}
         .cover-swatch:hover{transform:scale(1.15)}
@@ -286,8 +295,8 @@
         .paper-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
         /* 外层精装皮面封面 */
-        .book-wrapper{perspective:2000px;width:100%;max-width:960px;margin:0 auto;position:relative}
-        .book-cover-frame{position:relative;border-radius:16px;padding:12px 16px 14px;background:linear-gradient(160deg,#7B5130 0%,#56341C 52%,#3E2311 100%);box-shadow:0 22px 48px rgba(42,28,16,0.34),0 6px 14px rgba(0,0,0,0.22),inset 0 1px 0 rgba(255,230,200,0.22),inset 0 -2px 6px rgba(0,0,0,0.35);transition:background 0.4s ease}
+        .book-wrapper{perspective:2200px;width:100%;max-width:1140px;margin:auto;position:relative;flex-shrink:0}
+        .book-cover-frame{position:relative;border-radius:16px;padding:14px 18px 16px;background:linear-gradient(160deg,#7B5130 0%,#56341C 52%,#3E2311 100%);box-shadow:0 26px 60px rgba(42,28,16,0.38),0 8px 18px rgba(0,0,0,0.24),inset 0 1px 0 rgba(255,230,200,0.22),inset 0 -2px 6px rgba(0,0,0,0.35);transition:background 0.4s ease}
         .book-cover-frame::before{content:'';position:absolute;inset:5px;border-radius:12px;border:1px dashed rgba(240,214,172,0.35);pointer-events:none}
         .book-cover-frame.cover-matcha{background:linear-gradient(160deg,#738968 0%,#526749 52%,#3A4A34 100%)}
         .book-cover-frame.cover-sakura{background:linear-gradient(160deg,#C99296 0%,#A0676D 52%,#76464C 100%)}
@@ -300,13 +309,13 @@
         .book-cover-frame.cover-navy .book-ribbon{background:linear-gradient(90deg,#C7A055,#EAD08B 48%,#A47E3A)}
 
         /* 双页摊开纸张与两侧厚度层叠 */
-        .book{position:relative;width:100%;min-height:540px;border-radius:5px;background:#FBF4E6;box-shadow:-6px 0 0 -1px #EFE4CE,-7px 0 0 -1px #D8C9AE,-11px 0 0 -2px #E8DAC0,-12px 0 0 -2px #CEBEA1,6px 0 0 -1px #EFE4CE,7px 0 0 -1px #D8C9AE,11px 0 0 -2px #E8DAC0,12px 0 0 -2px #CEBEA1,0 10px 24px rgba(0,0,0,0.25);touch-action:pan-y;overflow:hidden;transform-style:preserve-3d}
+        .book{position:relative;width:100%;min-height:max(560px,calc(100vh - 205px));border-radius:5px;background:#FBF4E6;box-shadow:-6px 0 0 -1px #EFE4CE,-7px 0 0 -1px #D8C9AE,-11px 0 0 -2px #E8DAC0,-12px 0 0 -2px #CEBEA1,6px 0 0 -1px #EFE4CE,7px 0 0 -1px #D8C9AE,11px 0 0 -2px #E8DAC0,12px 0 0 -2px #CEBEA1,0 10px 24px rgba(0,0,0,0.25);touch-action:pan-y;overflow:hidden;transform-style:preserve-3d}
         body.dark-mode .book{background:#2B251F;box-shadow:-6px 0 0 -1px #393028,-7px 0 0 -1px #1C1713,-10px 0 0 -2px #322A23,6px 0 0 -1px #393028,7px 0 0 -1px #1C1713,10px 0 0 -2px #322A23,0 10px 24px rgba(0,0,0,0.45)}
         /* 中缝立体书脊阴影 */
         .book::after{content:'';position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:54px;background:linear-gradient(to right,transparent 0%,rgba(60,40,20,0.06) 24%,rgba(60,40,20,0.19) 47%,rgba(30,20,10,0.28) 50%,rgba(60,40,20,0.16) 53%,rgba(60,40,20,0.05) 76%,transparent 100%);pointer-events:none;z-index:8}
         body.dark-mode .book::after{background:linear-gradient(to right,transparent 0%,rgba(0,0,0,0.15) 26%,rgba(0,0,0,0.42) 48%,rgba(0,0,0,0.55) 50%,rgba(0,0,0,0.38) 52%,rgba(0,0,0,0.12) 74%,transparent 100%)}
 
-        .book-spread{display:grid;grid-template-columns:1fr 1fr;min-height:540px;position:relative}
+        .book-spread{display:grid;grid-template-columns:1fr 1fr;min-height:max(560px,calc(100vh - 205px));position:relative}
         .spread-page{position:relative;padding:34px 34px 42px;display:flex;flex-direction:column;min-width:0;color:#44382C;background-color:#FCF6EA;background-position:0 0}
         body.dark-mode .spread-page{color:#EFE6DB;background-color:#2D2620}
         .spread-left{padding-right:40px;border-radius:4px 0 0 4px}
@@ -591,21 +600,29 @@
                 <div class="book-view-container" id="bookView">
                     <div class="book-style-bar">
                         <div class="book-style-group">
-                            <span>封面：</span>
+                            <button type="button" class="book-back-btn" onclick="switchView('list')" title="退出全屏翻页（Esc）">← 返回列表</button>
+                            <div class="book-month-switch">
+                                <button type="button" onclick="changeMonth(-1)" title="上个月">◀</button>
+                                <span class="book-month-label" id="bookMonthLabel">2026年12月</span>
+                                <button type="button" onclick="changeMonth(1)" title="下个月">▶</button>
+                            </div>
+                        </div>
+                        <div class="book-style-group">
+                            <span>封面</span>
                             <button type="button" class="cover-swatch active" data-cover="leather" title="焦糖皮革" onclick="setBookCover('leather')"></button>
                             <button type="button" class="cover-swatch" data-cover="matcha" title="抹茶布艺" onclick="setBookCover('matcha')"></button>
                             <button type="button" class="cover-swatch" data-cover="sakura" title="樱粉手账" onclick="setBookCover('sakura')"></button>
                             <button type="button" class="cover-swatch" data-cover="navy" title="雾蓝夜曲" onclick="setBookCover('navy')"></button>
-                        </div>
-                        <div class="book-style-group">
-                            <span>纸张：</span>
+                            <span style="margin-left:6px">纸张</span>
                             <button type="button" class="paper-btn active" data-paper="lined" onclick="setBookPaper('lined')">横线</button>
                             <button type="button" class="paper-btn" data-paper="grid" onclick="setBookPaper('grid')">方格</button>
                             <button type="button" class="paper-btn" data-paper="dot" onclick="setBookPaper('dot')">点阵</button>
                             <button type="button" class="paper-btn" data-paper="blank" onclick="setBookPaper('blank')">素纸</button>
                         </div>
                         <div class="book-style-group">
-                            <button type="button" class="paper-btn" onclick="jumpBookToPage(0)" title="回到本月扉页与目录">📑 扉页/目录</button>
+                            <button type="button" class="paper-btn" onclick="openNewEntry()" title="记一笔">✏️ 记一笔</button>
+                            <button type="button" class="paper-btn" onclick="toggleDarkMode()" title="切换夜间护眼">🌙</button>
+                            <button type="button" class="paper-btn" id="btnBrowserFullscreen" onclick="toggleBrowserFullscreen()" title="切换浏览器真全屏">⛶ 全屏</button>
                         </div>
                     </div>
                     <div class="book-wrapper">
@@ -625,7 +642,7 @@
                         <button class="paper-btn" onclick="jumpBookToLatest()" title="跳到最新一篇">最新</button>
                         <button class="book-nav-btn" id="bookNextBtn" onclick="flipPage(1)" title="下一页">▶</button>
                     </div>
-                    <div class="book-swipe-hint">点击左右书角 · 键盘 ← → · 手机左右滑动翻页</div>
+                    <div class="book-swipe-hint">点击左右书角 · 键盘 ← → · 手机左右滑动翻页 · 按 Esc 返回列表</div>
                 </div>
             </section>
         </main>
@@ -2218,18 +2235,43 @@ ${body}
             localStorage.setItem('diaryBookPaper', style);
             applyBookStyles();
         }
+        function updateBookMonthLabel() {
+            const el = document.getElementById('bookMonthLabel');
+            if (el) el.textContent = `${currentDate.getFullYear()}年${currentDate.getMonth() + 1}月`;
+        }
+        function toggleBrowserFullscreen() {
+            const btn = document.getElementById('btnBrowserFullscreen');
+            if (!document.fullscreenElement) {
+                const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+                if (req) req.call(document.documentElement).catch(() => {});
+                if (btn) btn.textContent = '⛶ 退出全屏';
+            } else {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) exit.call(document).catch(() => {});
+                if (btn) btn.textContent = '⛶ 全屏';
+            }
+        }
+        document.addEventListener('fullscreenchange', function () {
+            const btn = document.getElementById('btnBrowserFullscreen');
+            if (btn) btn.textContent = document.fullscreenElement ? '⛶ 退出全屏' : '⛶ 全屏';
+        });
         function switchView(mode) {
             bookViewMode = (mode === 'book');
             currentBookPage = 0;
             bookPages = [];
+            document.body.classList.toggle('book-immersive', bookViewMode);
             document.getElementById('btnListView').classList.toggle('active', !bookViewMode);
             document.getElementById('btnBookView').classList.toggle('active', bookViewMode);
             document.getElementById('diaryList').style.display = bookViewMode ? 'none' : '';
             document.getElementById('bookView').classList.toggle('active', bookViewMode);
             if (bookViewMode) {
+                updateBookMonthLabel();
                 applyBookStyles();
                 renderBookView();
             } else {
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
                 renderDiaryList();
             }
         }
@@ -2429,6 +2471,7 @@ ${body}
             if (cn) cn.disabled = atEnd;
         }
         function renderBookView() {
+            updateBookMonthLabel();
             buildBookPages();
             if (currentBookPage >= bookPages.length) currentBookPage = Math.max(0, bookPages.length - 1);
             if (currentBookPage < 0) currentBookPage = 0;
@@ -2808,10 +2851,15 @@ ${body}
         });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
+                const anyModal = document.getElementById('entryModal').classList.contains('active')
+                    || document.getElementById('detailModal').classList.contains('active')
+                    || document.getElementById('exportModal').classList.contains('active')
+                    || document.getElementById('photoLightbox').classList.contains('active');
                 closeModal();
                 closeDetailModal();
                 closeExportModal();
                 closeLightbox();
+                if (!anyModal && bookViewMode) switchView('list');
                 return;
             }
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
