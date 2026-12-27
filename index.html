@@ -7,160 +7,333 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
-        :root{--cream:#FDF8F0;--cream-dark:#F5EDE0;--paper:#FFFEF9;--ink:#4A4036;--ink-light:#8C7B6B;--accent:#D4A574;--accent-soft:#E8D5C4;--shadow:rgba(74,64,54,0.08);--shadow-deep:rgba(74,64,54,0.12)}
-        body{font-family:'Noto Serif SC',serif;background-color:var(--cream);background-image:radial-gradient(circle at 20% 50%,rgba(212,165,116,0.03) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(232,180,184,0.03) 0%,transparent 50%);color:var(--ink);min-height:100vh;overflow-x:hidden}
-        body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000}
+        :root{
+            --cream:#FDF8F0;
+            --cream-dark:#F2E7D5;
+            --paper:#FFFEF9;
+            --ink:#4A4036;
+            --ink-light:#8C7B6B;
+            --accent:#D4A574;
+            --accent-deep:#B8834F;
+            --accent-soft:#EEDEC9;
+            --danger:#C75B5B;
+            --danger-bg:#FDF0F0;
+            --star:#E0A82E;
+            --shadow:rgba(74,64,54,0.08);
+            --shadow-deep:rgba(74,64,54,0.14);
+        }
+        body.dark-mode{
+            --cream:#211C18;
+            --cream-dark:#352C25;
+            --paper:#2A241F;
+            --ink:#EFE6DB;
+            --ink-light:#B5A492;
+            --accent:#D9AA76;
+            --accent-deep:#E6BC8E;
+            --accent-soft:#44372C;
+            --danger:#E38282;
+            --danger-bg:#3D2626;
+            --shadow:rgba(0,0,0,0.28);
+            --shadow-deep:rgba(0,0,0,0.42);
+        }
+        body{font-family:'Noto Serif SC',serif;background-color:var(--cream);background-image:radial-gradient(circle at 20% 50%,rgba(212,165,116,0.04) 0%,transparent 50%),radial-gradient(circle at 80% 80%,rgba(232,180,184,0.04) 0%,transparent 50%);color:var(--ink);min-height:100vh;overflow-x:hidden;transition:background-color 0.3s,color 0.3s}
+        body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000}
+
+        /* ── 登录页 ── */
         .login-container{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
-        .login-book{background:var(--paper);border-radius:20px;padding:50px 40px;box-shadow:0 10px 40px var(--shadow),0 2px 8px var(--shadow-deep),inset 0 1px 0 rgba(255,255,255,0.8);max-width:420px;width:100%;position:relative;border:1px solid var(--cream-dark)}
-        .login-book::before{content:'';position:absolute;left:30px;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,transparent,var(--accent-soft) 20%,var(--accent-soft) 80%,transparent);opacity:0.5}
+        .login-book{background:var(--paper);border-radius:20px;padding:50px 40px;box-shadow:0 10px 40px var(--shadow),0 2px 8px var(--shadow-deep),inset 0 1px 0 rgba(255,255,255,0.15);max-width:420px;width:100%;position:relative;border:1px solid var(--cream-dark)}
+        .login-book::before{content:'';position:absolute;left:30px;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,transparent,var(--accent-soft) 20%,var(--accent-soft) 80%,transparent);opacity:0.6}
         .login-title{font-family:'Ma Shan Zheng',cursive;font-size:2.8em;text-align:center;color:var(--ink);margin-bottom:10px;letter-spacing:4px}
         .login-subtitle{text-align:center;color:var(--ink-light);font-size:0.95em;margin-bottom:35px;font-style:italic}
-        .form-group{margin-bottom:20px;padding-left:25px}
-        .form-label{display:block;margin-bottom:8px;font-size:0.9em;color:var(--ink-light);font-weight:600}
-        .form-input{width:100%;padding:12px 16px;border:2px solid var(--cream-dark);border-radius:12px;background:var(--cream);font-family:'Noto Serif SC',serif;font-size:1em;color:var(--ink);transition:all 0.3s ease;outline:none}
-        .form-input:focus{border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 4px rgba(212,165,116,0.1)}
-        .btn{padding:12px 28px;border:none;border-radius:12px;font-family:'Noto Serif SC',serif;font-size:1em;cursor:pointer;transition:all 0.3s ease;outline:none}
-        .btn-primary{background:var(--ink);color:var(--paper);width:100%;margin-top:10px;margin-left:25px;width:calc(100% - 25px)}
-        .btn-primary:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow-deep)}
-        .btn-secondary{background:transparent;color:var(--ink-light);border:2px solid var(--cream-dark);margin-top:12px;margin-left:25px;width:calc(100% - 25px)}
+        .form-group{margin-bottom:18px;padding-left:25px}
+        .form-group.flush{padding-left:0}
+        .form-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.88em;color:var(--ink-light);font-weight:600}
+        .form-input,.form-select{width:100%;padding:11px 14px;border:2px solid var(--cream-dark);border-radius:12px;background:var(--cream);font-family:'Noto Serif SC',serif;font-size:0.96em;color:var(--ink);transition:all 0.25s ease;outline:none}
+        .form-input:focus,.form-select:focus{border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 4px rgba(212,165,116,0.12)}
+        .btn{padding:11px 24px;border:none;border-radius:12px;font-family:'Noto Serif SC',serif;font-size:0.95em;cursor:pointer;transition:all 0.25s ease;outline:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+        .btn-primary{background:var(--ink);color:var(--paper);width:calc(100% - 25px);margin-top:8px;margin-left:25px}
+        .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 4px 12px var(--shadow-deep)}
+        .btn-primary.full{margin-left:0;width:100%}
+        .btn-secondary{background:transparent;color:var(--ink-light);border:2px solid var(--cream-dark);margin-top:10px;margin-left:25px;width:calc(100% - 25px)}
         .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-        .error-msg{color:#C75B5B;font-size:0.85em;margin-top:8px;margin-left:25px;display:none}
+        .btn-secondary.compact{margin:0;width:auto;padding:8px 16px;font-size:0.88em}
+        .btn-danger{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:8px 16px;font-size:0.88em}
+        .btn-danger:hover{background:var(--danger-bg)}
+        .error-msg{color:var(--danger);font-size:0.85em;margin-top:8px;margin-left:25px;display:none}
+
+        /* ── 顶栏 ── */
         .app-container{display:none;min-height:100vh}
-        .app-header{background:var(--paper);border-bottom:1px solid var(--cream-dark);padding:15px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px var(--shadow);position:sticky;top:0;z-index:100}
-        .app-title{font-family:'Ma Shan Zheng',cursive;font-size:1.8em;color:var(--ink)}
-        .user-info{display:flex;align-items:center;gap:15px}
-        .user-avatar{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.2em}
-        .user-name{font-weight:600;color:var(--ink)}
-        .btn-logout{background:none;border:1px solid var(--cream-dark);color:var(--ink-light);padding:6px 14px;border-radius:8px;font-size:0.85em;cursor:pointer;transition:all 0.3s}
-        .btn-logout:hover{border-color:#E8B4B8;color:#C75B5B}
-        .main-content{display:flex;max-width:1400px;margin:0 auto;padding:30px;gap:30px;min-height:calc(100vh - 70px)}
-        .calendar-section{flex:0 0 480px;background:var(--paper);border-radius:20px;padding:30px;box-shadow:0 4px 20px var(--shadow);border:1px solid var(--cream-dark);height:fit-content;position:sticky;top:90px}
-        .calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-        .calendar-nav{display:flex;align-items:center;gap:15px}
-        .nav-btn{background:var(--cream);border:2px solid var(--cream-dark);width:36px;height:36px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;color:var(--ink);transition:all 0.3s}
-        .nav-btn:hover{background:var(--accent-soft);border-color:var(--accent);transform:scale(1.1)}
-        .current-month{font-family:'Ma Shan Zheng',cursive;font-size:1.6em;color:var(--ink);min-width:140px;text-align:center}
-        .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:12px}
-        .weekday{text-align:center;font-size:0.85em;color:var(--ink-light);font-weight:600;padding:8px}
-        .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-        .calendar-day{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s ease;border:2px solid transparent;background:var(--cream);position:relative;padding:4px}
-        .calendar-day:hover{background:var(--accent-soft);transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
-        .calendar-day.other-month{opacity:0.3}
-        .calendar-day.today{border-color:var(--accent);background:rgba(212,165,116,0.1)}
-        .calendar-day.selected{background:var(--ink);color:var(--paper);transform:scale(1.05);box-shadow:0 4px 15px var(--shadow-deep)}
-        .day-number{font-size:0.95em;font-weight:600;margin-bottom:2px}
-        .day-emoji{font-size:1.4em;line-height:1}
+        .app-header{background:var(--paper);border-bottom:1px solid var(--cream-dark);padding:12px 26px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px var(--shadow);position:sticky;top:0;z-index:100;gap:12px;flex-wrap:wrap}
+        .app-title{font-family:'Ma Shan Zheng',cursive;font-size:1.75em;color:var(--ink);display:flex;align-items:center;gap:6px}
+        .user-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .header-icon-btn{background:var(--cream);border:1px solid var(--cream-dark);color:var(--ink);padding:6px 12px;border-radius:10px;font-family:'Noto Serif SC',serif;font-size:0.84em;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all 0.25s}
+        .header-icon-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+        .user-avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.05em;font-weight:700;color:var(--ink)}
+        .user-name{font-weight:600;color:var(--ink);font-size:0.92em}
+        .btn-logout{background:none;border:1px solid var(--cream-dark);color:var(--ink-light);padding:6px 12px;border-radius:8px;font-size:0.82em;cursor:pointer;transition:all 0.25s;font-family:'Noto Serif SC',serif}
+        .btn-logout:hover{border-color:var(--danger);color:var(--danger)}
+
+        /* ── 主体布局 ── */
+        .main-content{display:flex;max-width:1420px;margin:0 auto;padding:24px 26px;gap:26px;min-height:calc(100vh - 68px)}
+        .left-sidebar{flex:0 0 430px;display:flex;flex-direction:column;gap:20px;height:fit-content;position:sticky;top:86px}
+        .calendar-section,.stats-section{background:var(--paper);border-radius:20px;padding:24px;box-shadow:0 4px 20px var(--shadow);border:1px solid var(--cream-dark)}
+        .calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:8px}
+        .calendar-nav{display:flex;align-items:center;gap:10px}
+        .nav-btn{background:var(--cream);border:2px solid var(--cream-dark);width:34px;height:34px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1em;color:var(--ink);transition:all 0.25s}
+        .nav-btn:hover{background:var(--accent-soft);border-color:var(--accent);transform:scale(1.06)}
+        .current-month{font-family:'Ma Shan Zheng',cursive;font-size:1.5em;color:var(--ink);min-width:126px;text-align:center}
+        .btn-today{background:var(--cream);border:1px solid var(--cream-dark);color:var(--ink-light);padding:5px 11px;border-radius:16px;font-size:0.78em;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s}
+        .btn-today:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--accent-soft)}
+        .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+        .weekday{text-align:center;font-size:0.8em;color:var(--ink-light);font-weight:600;padding:4px}
+        .calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+        .calendar-day{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease;border:2px solid transparent;background:var(--cream);position:relative;padding:2px}
+        .calendar-day:hover{background:var(--accent-soft);transform:translateY(-1px);box-shadow:0 3px 10px var(--shadow)}
+        .calendar-day.other-month{opacity:0.28}
+        .calendar-day.today{border-color:var(--accent);background:rgba(212,165,116,0.13)}
+        .calendar-day.selected{background:var(--ink);color:var(--paper);transform:scale(1.04);box-shadow:0 4px 12px var(--shadow-deep)}
+        .day-number{font-size:0.88em;font-weight:600;line-height:1.1}
+        .day-emoji{font-size:1.25em;line-height:1;margin-top:2px}
+        .day-star{position:absolute;top:2px;right:3px;font-size:0.65em;color:var(--star)}
+
+        /* ── 统计卡 ── */
+        .stats-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+        .stats-title{font-family:'Ma Shan Zheng',cursive;font-size:1.35em;color:var(--ink)}
+        .stats-toggle-btn{background:none;border:none;color:var(--ink-light);font-size:0.78em;cursor:pointer;font-family:'Noto Serif SC',serif;text-decoration:underline}
+        .stats-toggle-btn:hover{color:var(--accent-deep)}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+        .stat-box{background:var(--cream);border-radius:12px;padding:10px 6px;text-align:center;border:1px solid var(--cream-dark)}
+        .stat-num{font-size:1.35em;font-weight:700;color:var(--accent-deep);line-height:1.2}
+        .stat-label{font-size:0.72em;color:var(--ink-light);margin-top:3px}
+        .stats-details{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--cream-dark)}
+        .stats-details.open{display:block}
+        .stats-sub-title{font-size:0.8em;color:var(--ink-light);font-weight:600;margin-bottom:8px}
+        .mood-bars{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+        .mood-bar-row{display:flex;align-items:center;gap:8px;font-size:0.82em}
+        .mood-bar-emoji{width:24px;text-align:center;font-size:1.15em}
+        .mood-bar-track{flex:1;height:8px;background:var(--cream);border-radius:8px;overflow:hidden}
+        .mood-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-soft),var(--accent));border-radius:8px}
+        .mood-bar-count{width:34px;text-align:right;color:var(--ink-light);font-size:0.78em}
+        .tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+        .tag-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:var(--cream);border:1px solid var(--cream-dark);color:var(--ink-light);font-size:0.76em;cursor:pointer;transition:all 0.2s}
+        .tag-pill:hover,.tag-pill.active{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+
+        /* ── 右侧日记区 ── */
         .diary-section{flex:1;min-width:0}
-        .diary-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-        .diary-title{font-family:'Ma Shan Zheng',cursive;font-size:1.8em;color:var(--ink)}
-        .btn-new{background:var(--ink);color:var(--paper);padding:10px 24px;border-radius:12px;border:none;font-family:'Noto Serif SC',serif;font-size:0.95em;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.3s;box-shadow:0 2px 8px var(--shadow)}
-        .btn-new:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 4px 15px var(--shadow-deep)}
-        .diary-list{display:flex;flex-direction:column;gap:20px}
-        .date-group{background:var(--paper);border-radius:16px;padding:24px;box-shadow:0 2px 12px var(--shadow);border:1px solid var(--cream-dark);transition:transform 0.3s}
-        .date-group:hover{transform:translateX(4px)}
-        .date-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px dashed var(--cream-dark)}
-        .date-badge{background:var(--accent-soft);color:var(--ink);padding:6px 14px;border-radius:20px;font-size:0.9em;font-weight:600;font-family:'Ma Shan Zheng',cursive;letter-spacing:1px}
-        .date-weekday{color:var(--ink-light);font-size:0.85em}
-        .entries-list{display:flex;flex-direction:column;gap:12px}
-        .entry-card{background:var(--cream);border-radius:12px;padding:16px 20px;cursor:pointer;transition:all 0.3s;border:1px solid transparent;display:flex;align-items:center;gap:15px}
-        .entry-card:hover{background:var(--paper);border-color:var(--accent-soft);box-shadow:0 2px 8px var(--shadow);transform:translateX(6px)}
-        .entry-emoji{font-size:1.8em;flex-shrink:0}
-        .entry-content{flex:1;min-width:0}
-        .entry-title{font-weight:600;color:var(--ink);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .entry-preview{font-size:0.85em;color:var(--ink-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .entry-time{font-size:0.8em;color:var(--ink-light);flex-shrink:0}
-        .modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(74,64,54,0.4);backdrop-filter:blur(4px);z-index:200;justify-content:center;align-items:center;padding:20px}
-        .modal-overlay.active{display:flex}
-        .modal-content{background:var(--paper);border-radius:20px;padding:35px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(74,64,54,0.2);border:1px solid var(--cream-dark);position:relative}
-        .modal-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:1.5em;cursor:pointer;color:var(--ink-light);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
-        .modal-close:hover{background:var(--cream);color:var(--ink);transform:rotate(90deg)}
-        .modal-title{font-family:'Ma Shan Zheng',cursive;font-size:1.6em;margin-bottom:25px;color:var(--ink);padding-right:40px}
-        .emoji-selector{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;padding:15px;background:var(--cream);border-radius:12px}
-        .emoji-option{font-size:1.8em;cursor:pointer;padding:8px;border-radius:10px;transition:all 0.3s;border:2px solid transparent;background:var(--paper)}
-        .emoji-option:hover{transform:scale(1.2);background:var(--accent-soft)}
-        .emoji-option.selected{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.1)}
-        .form-textarea{width:100%;min-height:200px;padding:16px;border:2px solid var(--cream-dark);border-radius:12px;background:var(--cream);font-family:'Noto Serif SC',serif;font-size:1em;line-height:1.8;color:var(--ink);resize:vertical;outline:none;transition:all 0.3s}
-        .form-textarea:focus{border-color:var(--accent);background:var(--paper)}
-        .detail-date{color:var(--ink-light);font-size:0.9em;margin-bottom:20px;display:flex;align-items:center;gap:10px}
-        .detail-content{line-height:2;color:var(--ink);font-size:1.05em;white-space:pre-wrap}
-        .detail-actions{display:flex;gap:10px;margin-top:25px;padding-top:20px;border-top:1px solid var(--cream-dark)}
-        .btn-danger{background:transparent;color:#C75B5B;border:1px solid #E8B4B8}
-        .btn-danger:hover{background:#FDF0F0}
-        .empty-state{text-align:center;padding:60px 20px;color:var(--ink-light)}
-        .empty-emoji{font-size:3em;margin-bottom:15px;opacity:0.5}
-        .empty-text{font-family:'Ma Shan Zheng',cursive;font-size:1.3em;margin-bottom:8px}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .fade-in{animation:fadeIn 0.4s ease}
-        @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
-        .slide-in{animation:slideIn 0.5s ease}
-        @media(max-width:900px){.main-content{flex-direction:column}.calendar-section{flex:1;position:static}}
-        /* 视图切换按钮 */
-        .btn-view-toggle{background:transparent;color:var(--ink-light);border:2px solid var(--cream-dark);padding:10px 20px;border-radius:12px;font-family:'Noto Serif SC',serif;font-size:0.9em;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.3s;margin-right:8px}
+        .diary-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+        .diary-title{font-family:'Ma Shan Zheng',cursive;font-size:1.85em;color:var(--ink)}
+        .diary-header-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .btn-view-toggle{background:transparent;color:var(--ink-light);border:2px solid var(--cream-dark);padding:8px 14px;border-radius:12px;font-family:'Noto Serif SC',serif;font-size:0.9em;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all 0.25s}
         .btn-view-toggle:hover{border-color:var(--accent);color:var(--accent)}
         .btn-view-toggle.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-        .diary-header-btns{display:flex;align-items:center;gap:8px}
-        /* 翻页书本容器 */
-        .book-view-container{display:none;flex-direction:column;align-items:center;padding:10px 0;animation:fadeIn 0.4s ease}
-        .book-view-container.active{display:flex}
-        .book-wrapper{perspective:1500px;width:100%;max-width:680px;margin:0 auto}
-        .book{position:relative;width:100%;min-height:480px;background:var(--paper);border-radius:3px 14px 14px 3px;box-shadow:3px 3px 20px var(--shadow-deep),0 1px 3px rgba(0,0,0,0.06);border:1px solid var(--cream-dark);overflow:hidden;transition:transform 0.4s ease,opacity 0.4s ease}
-        .book::after{content:'';position:absolute;left:0;top:2px;bottom:2px;width:18px;background:linear-gradient(to right,rgba(0,0,0,0.05),rgba(0,0,0,0.02) 40%,transparent);border-radius:3px 0 0 3px;pointer-events:none}
-        .book.flipping-out{animation:flipOut 0.3s ease-in forwards}
-        .book.flipping-in{animation:flipIn 0.3s ease-out forwards}
-        @keyframes flipOut{0%{transform:rotateY(0)}100%{transform:rotateY(-85deg)}}
-        @keyframes flipIn{0%{transform:rotateY(85deg)}100%{transform:rotateY(0)}}
-        .book-page{padding:40px 45px 40px 50px;min-height:480px;display:flex;flex-direction:column}
-        .book-page .page-header{text-align:center;margin-bottom:25px}
-        .book-page .page-emoji{font-size:3.5em;line-height:1.2;margin-bottom:8px}
-        .book-page .page-date-label{font-family:'Ma Shan Zheng',cursive;font-size:1.3em;color:var(--ink-light);letter-spacing:2px}
-        .book-page .page-divider{width:40px;height:2px;background:var(--accent-soft);margin:15px auto}
-        .book-page .page-entries{flex:1}
-        .book-page .page-entry{margin-bottom:18px}
-        .book-page .page-entry-title{font-weight:700;font-size:1.15em;color:var(--ink);margin-bottom:8px;padding-left:10px;border-left:3px solid var(--accent)}
-        .book-page .page-entry-content{line-height:2.1;color:var(--ink);font-size:1.02em;white-space:pre-wrap;text-indent:2em}
-        .book-page .page-time{font-size:0.8em;color:var(--ink-light);margin-top:6px;text-align:right}
-        .book-nav{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:24px;user-select:none}
-        .book-nav-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--cream-dark);background:var(--paper);cursor:pointer;font-size:1.2em;color:var(--ink);transition:all 0.3s;display:flex;align-items:center;justify-content:center}
-        .book-nav-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 4px 12px var(--shadow-deep)}
-        .book-nav-btn:disabled{opacity:0.3;cursor:default}
-        .book-nav-btn:disabled:hover{background:var(--paper);color:var(--ink);border-color:var(--cream-dark);box-shadow:none}
-        .book-page-indicator{font-family:'Ma Shan Zheng',cursive;font-size:1.15em;color:var(--ink-light);min-width:70px;text-align:center;letter-spacing:1px}
-        .book-empty{text-align:center;padding:80px 20px;color:var(--ink-light)}
-        .book-empty .empty-emoji{font-size:3.5em;margin-bottom:15px;opacity:0.5}
-        .book-empty .empty-text{font-family:'Ma Shan Zheng',cursive;font-size:1.4em;margin-bottom:8px}
-        ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--accent-soft);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-        /* 照片上传 */
-        .photo-upload-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border:2px dashed var(--cream-dark);border-radius:12px;background:var(--cream);color:var(--ink-light);font-family:'Noto Serif SC',serif;font-size:0.9em;cursor:pointer;transition:all 0.3s;margin-bottom:12px}
-        .photo-upload-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--paper)}
-        .photo-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+        .btn-new{background:var(--ink);color:var(--paper);padding:9px 20px;border-radius:12px;border:none;font-family:'Noto Serif SC',serif;font-size:0.92em;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.25s;box-shadow:0 2px 8px var(--shadow)}
+        .btn-new:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:0 4px 14px var(--shadow-deep)}
+
+        /* 搜索与筛选栏 */
+        .toolbar{background:var(--paper);border:1px solid var(--cream-dark);border-radius:16px;padding:12px 14px;margin-bottom:18px;box-shadow:0 2px 10px var(--shadow);display:flex;flex-direction:column;gap:10px}
+        .search-row{display:flex;gap:8px;align-items:center}
+        .search-input-wrap{flex:1;position:relative}
+        .search-input-wrap .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:0.9em;color:var(--ink-light);pointer-events:none}
+        .search-input{width:100%;padding:8px 32px 8px 34px;border:1.5px solid var(--cream-dark);border-radius:10px;background:var(--cream);color:var(--ink);font-family:'Noto Serif SC',serif;font-size:0.88em;outline:none;transition:all 0.2s}
+        .search-input:focus{border-color:var(--accent);background:var(--paper)}
+        .search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--ink-light);cursor:pointer;font-size:1em;display:none}
+        .search-clear.show{display:block}
+        .filter-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+        .filter-chip{padding:4px 12px;border-radius:999px;border:1px solid var(--cream-dark);background:var(--cream);color:var(--ink-light);font-size:0.78em;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s}
+        .filter-chip:hover{border-color:var(--accent);color:var(--ink)}
+        .filter-chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+        .filter-status{margin-left:auto;font-size:0.78em;color:var(--ink-light)}
+
+        /* 那年今日回忆卡 */
+        .memories-card{display:none;background:linear-gradient(135deg,rgba(238,222,201,0.55),rgba(255,254,249,0.9));border:1px solid var(--accent-soft);border-left:4px solid var(--accent);border-radius:16px;padding:16px 20px;margin-bottom:18px;box-shadow:0 3px 12px var(--shadow)}
+        body.dark-mode .memories-card{background:linear-gradient(135deg,rgba(68,55,44,0.85),rgba(42,36,31,0.95))}
+        .memories-card.show{display:block}
+        .memories-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:0.86em;font-weight:700;color:var(--accent-deep)}
+        .memory-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--cream-dark);cursor:pointer;transition:all 0.2s;margin-top:6px}
+        .memory-item:hover{border-color:var(--accent);transform:translateX(4px)}
+        .memory-badge{font-size:0.72em;color:var(--accent-deep);background:var(--accent-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+
+        /* 列表卡片 */
+        .diary-list{display:flex;flex-direction:column;gap:18px}
+        .date-group{background:var(--paper);border-radius:16px;padding:22px;box-shadow:0 2px 12px var(--shadow);border:1px solid var(--cream-dark);transition:transform 0.25s}
+        .date-group:hover{transform:translateX(3px)}
+        .date-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px dashed var(--cream-dark)}
+        .date-badge{background:var(--accent-soft);color:var(--ink);padding:5px 13px;border-radius:20px;font-size:0.9em;font-weight:600;font-family:'Ma Shan Zheng',cursive;letter-spacing:1px}
+        .date-weekday{color:var(--ink-light);font-size:0.83em}
+        .entries-list{display:flex;flex-direction:column;gap:10px}
+        .entry-card{background:var(--cream);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all 0.25s;border:1px solid transparent;display:flex;align-items:flex-start;gap:14px}
+        .entry-card:hover{background:var(--paper);border-color:var(--accent-soft);box-shadow:0 2px 10px var(--shadow);transform:translateX(5px)}
+        .entry-emoji{font-size:1.85em;flex-shrink:0;line-height:1.1;margin-top:2px}
+        .entry-content{flex:1;min-width:0}
+        .entry-title-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+        .entry-title{font-weight:600;color:var(--ink);font-size:0.98em}
+        .entry-star{color:var(--star);font-size:0.95em}
+        .entry-photo-badge{font-size:0.76em;color:var(--accent-deep);background:var(--accent-soft);padding:1px 6px;border-radius:8px}
+        .entry-preview{font-size:0.85em;color:var(--ink-light);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .entry-meta-row{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:0.74em;color:var(--ink-light)}
+        .entry-tag-chip{background:var(--paper);border:1px solid var(--cream-dark);padding:1px 7px;border-radius:999px;color:var(--ink-light)}
+        .entry-thumbs{display:flex;gap:5px;margin-top:8px}
+        .entry-thumbs img{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--cream-dark)}
+        .entry-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+        .entry-time{font-size:0.76em;color:var(--ink-light)}
+        .entry-wordcount{font-size:0.72em;color:var(--ink-light);opacity:0.8}
+
+        /* ── 弹窗 ── */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(40,32,24,0.48);backdrop-filter:blur(4px);z-index:200;justify-content:center;align-items:center;padding:16px}
+        .modal-overlay.active{display:flex}
+        .modal-content{background:var(--paper);border-radius:20px;padding:30px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.28);border:1px solid var(--cream-dark);position:relative}
+        .modal-close{position:absolute;top:18px;right:18px;background:none;border:none;font-size:1.5em;cursor:pointer;color:var(--ink-light);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.25s}
+        .modal-close:hover{background:var(--cream);color:var(--ink);transform:rotate(90deg)}
+        .modal-title{font-family:'Ma Shan Zheng',cursive;font-size:1.65em;margin-bottom:18px;color:var(--ink);padding-right:40px}
+
+        /* ── 升级版心情表情包选择器 ── */
+        .emoji-picker-box{background:var(--cream);border:1px solid var(--cream-dark);border-radius:14px;padding:12px}
+        .emoji-picker-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+        .emoji-selected-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--accent);font-size:0.84em;color:var(--ink);font-weight:600}
+        .emoji-selected-badge span:first-child{font-size:1.25em;line-height:1}
+        .emoji-search-input{flex:1;min-width:120px;padding:5px 10px;border:1px solid var(--cream-dark);border-radius:8px;background:var(--paper);color:var(--ink);font-family:'Noto Serif SC',serif;font-size:0.82em;outline:none}
+        .emoji-search-input:focus{border-color:var(--accent)}
+        .emoji-custom-row{display:flex;align-items:center;gap:5px}
+        .emoji-custom-input{width:62px;padding:5px 8px;border:1px solid var(--cream-dark);border-radius:8px;background:var(--paper);color:var(--ink);font-size:0.9em;text-align:center;outline:none}
+        .emoji-custom-btn{padding:5px 9px;border:1px solid var(--cream-dark);border-radius:8px;background:var(--paper);color:var(--ink-light);font-size:0.78em;cursor:pointer;font-family:'Noto Serif SC',serif}
+        .emoji-custom-btn:hover{border-color:var(--accent);color:var(--accent-deep)}
+        .emoji-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+        .emoji-tab{padding:4px 11px;border-radius:999px;border:1px solid var(--cream-dark);background:var(--paper);color:var(--ink-light);font-size:0.78em;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s}
+        .emoji-tab:hover{border-color:var(--accent);color:var(--ink)}
+        .emoji-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+        .emoji-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:176px;overflow-y:auto;padding:2px}
+        .emoji-option{font-size:1.5em;cursor:pointer;padding:5px 2px;border-radius:10px;transition:all 0.2s;border:2px solid transparent;background:var(--paper);text-align:center;line-height:1.2;user-select:none}
+        .emoji-option:hover{transform:scale(1.16);background:var(--accent-soft)}
+        .emoji-option.selected{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.08)}
+
+        /* 天气/地点/星标元数据 */
+        .meta-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+        .weather-strip{display:flex;gap:5px;flex-wrap:wrap}
+        .weather-opt{padding:6px 8px;border:1.5px solid var(--cream-dark);border-radius:10px;background:var(--cream);cursor:pointer;font-size:1.1em;transition:all 0.2s;line-height:1}
+        .weather-opt:hover{border-color:var(--accent)}
+        .weather-opt.selected{background:var(--accent-soft);border-color:var(--accent);transform:scale(1.08)}
+        .tag-presets{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+        .tag-preset{padding:2px 9px;border-radius:999px;border:1px solid var(--cream-dark);background:var(--cream);color:var(--ink-light);font-size:0.74em;cursor:pointer;transition:all 0.2s}
+        .tag-preset:hover{border-color:var(--accent);color:var(--ink)}
+        .star-toggle-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+        .star-checkbox-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--cream-dark);background:var(--cream);color:var(--ink-light);font-size:0.82em;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s}
+        .star-checkbox-btn.active{border-color:var(--star);background:rgba(224,168,46,0.14);color:var(--ink);font-weight:600}
+
+        /* 灵感模板条 */
+        .prompt-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+        .prompt-label{font-size:0.76em;color:var(--ink-light)}
+        .prompt-btn{padding:3px 9px;border-radius:8px;border:1px dashed var(--accent);background:transparent;color:var(--accent-deep);font-size:0.75em;cursor:pointer;font-family:'Noto Serif SC',serif;transition:all 0.2s}
+        .prompt-btn:hover{background:var(--accent-soft)}
+        .draft-notice{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(212,165,116,0.14);border:1px solid var(--accent-soft);font-size:0.8em;color:var(--ink);margin-bottom:14px}
+        .draft-notice.show{display:flex}
+        .draft-notice button{background:none;border:1px solid var(--accent);color:var(--accent-deep);padding:2px 8px;border-radius:6px;cursor:pointer;font-size:0.76em;font-family:'Noto Serif SC',serif}
+
+        .form-textarea{width:100%;min-height:190px;padding:14px 16px;border:2px solid var(--cream-dark);border-radius:12px;background:var(--cream);font-family:'Noto Serif SC',serif;font-size:0.98em;line-height:1.85;color:var(--ink);resize:vertical;outline:none;transition:all 0.25s}
+        .form-textarea:focus{border-color:var(--accent);background:var(--paper)}
+        .editor-footer-meta{display:flex;justify-content:space-between;align-items:center;font-size:0.76em;color:var(--ink-light);margin-top:6px}
+
+        /* 照片 */
+        .photo-upload-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;border:2px dashed var(--cream-dark);border-radius:12px;background:var(--cream);color:var(--ink-light);font-family:'Noto Serif SC',serif;font-size:0.88em;cursor:pointer;transition:all 0.25s}
+        .photo-upload-btn:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--paper)}
+        .photo-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
         .photo-preview-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--cream-dark);background:var(--cream)}
         .photo-preview-item img{width:100%;height:100%;object-fit:cover;display:block}
-        .photo-preview-item .photo-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;border:none;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
-        .photo-preview-item .photo-remove:hover{background:#C75B5B;transform:scale(1.1)}
-        .photo-add-tile{aspect-ratio:1;border-radius:10px;border:2px dashed var(--cream-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-light);cursor:pointer;transition:all 0.3s;font-size:11px;gap:4px}
+        .photo-preview-item .photo-remove{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.58);color:#fff;border:none;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center}
+        .photo-preview-item .photo-remove:hover{background:var(--danger)}
+        .photo-add-tile{aspect-ratio:1;border-radius:10px;border:2px dashed var(--cream-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-light);cursor:pointer;font-size:11px;gap:4px}
         .photo-add-tile:hover{border-color:var(--accent);color:var(--accent)}
-        /* 详情照片 */
+
+        /* 详情弹窗 */
+        .detail-date{color:var(--ink-light);font-size:0.9em;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .detail-meta-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+        .detail-content{line-height:2;color:var(--ink);font-size:1.03em;white-space:pre-wrap;word-break:break-word}
         .detail-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-        .detail-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:1px solid var(--cream-dark);transition:all 0.3s;display:block}
-        .detail-photos img:hover{transform:scale(1.03);box-shadow:0 4px 12px var(--shadow)}
-        /* 照片放大 lightbox */
-        .photo-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;align-items:center;justify-content:center;cursor:zoom-out}
+        .detail-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:1px solid var(--cream-dark);transition:transform 0.25s;display:block}
+        .detail-photos img:hover{transform:scale(1.03)}
+        .detail-actions{display:flex;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--cream-dark);flex-wrap:wrap}
+
+        /* ── 导出/备份弹窗 ── */
+        .export-scope-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+        .export-card{padding:14px;border-radius:12px;border:2px solid var(--cream-dark);background:var(--cream);cursor:pointer;transition:all 0.2s;text-align:center}
+        .export-card:hover{border-color:var(--accent)}
+        .export-card.active{border-color:var(--accent);background:var(--accent-soft)}
+        .export-card .ec-title{font-weight:700;font-size:0.95em;color:var(--ink);margin-bottom:3px}
+        .export-card .ec-desc{font-size:0.76em;color:var(--ink-light)}
+        .format-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+        .format-opt{padding:10px 12px;border-radius:10px;border:1.5px solid var(--cream-dark);background:var(--cream);cursor:pointer;transition:all 0.2s;text-align:left}
+        .format-opt:hover{border-color:var(--accent)}
+        .format-opt.active{border-color:var(--accent);background:var(--accent-soft)}
+        .format-opt .fo-name{font-weight:700;font-size:0.86em;color:var(--ink)}
+        .format-opt .fo-sub{font-size:0.73em;color:var(--ink-light);margin-top:2px}
+        .export-summary{padding:10px 14px;border-radius:10px;background:var(--cream);border:1px dashed var(--accent);font-size:0.84em;color:var(--ink);margin-bottom:14px;text-align:center}
+        .section-divider{border:none;border-top:1px dashed var(--cream-dark);margin:20px 0}
+        .backup-tools{display:flex;gap:10px;flex-wrap:wrap}
+
+        /* ── 翻页书本视图 ── */
+        .book-view-container{display:none;flex-direction:column;align-items:center;padding:8px 0;animation:fadeIn 0.35s ease}
+        .book-view-container.active{display:flex}
+        .book-wrapper{perspective:1500px;width:100%;max-width:700px;margin:0 auto}
+        .book{position:relative;width:100%;min-height:480px;background:var(--paper);border-radius:3px 14px 14px 3px;box-shadow:3px 3px 20px var(--shadow-deep),0 1px 3px rgba(0,0,0,0.06);border:1px solid var(--cream-dark);overflow:hidden;touch-action:pan-y}
+        .book::after{content:'';position:absolute;left:0;top:2px;bottom:2px;width:18px;background:linear-gradient(to right,rgba(0,0,0,0.05),rgba(0,0,0,0.02) 40%,transparent);border-radius:3px 0 0 3px;pointer-events:none}
+        .book.flipping-out{animation:flipOut 0.28s ease-in forwards}
+        .book.flipping-in{animation:flipIn 0.28s ease-out forwards}
+        @keyframes flipOut{0%{transform:rotateY(0)}100%{transform:rotateY(-85deg)}}
+        @keyframes flipIn{0%{transform:rotateY(85deg)}100%{transform:rotateY(0)}}
+        .book-page{padding:36px 40px 36px 46px;min-height:480px;display:flex;flex-direction:column}
+        .book-page .page-header{text-align:center;margin-bottom:22px}
+        .book-page .page-emoji{font-size:3.2em;line-height:1.2;margin-bottom:6px}
+        .book-page .page-date-label{font-family:'Ma Shan Zheng',cursive;font-size:1.3em;color:var(--ink-light);letter-spacing:2px}
+        .book-page .page-divider{width:44px;height:2px;background:var(--accent-soft);margin:14px auto}
+        .book-page .page-entries{flex:1}
+        .book-page .page-entry{margin-bottom:20px}
+        .book-page .page-entry-title{font-weight:700;font-size:1.12em;color:var(--ink);margin-bottom:8px;padding-left:10px;border-left:3px solid var(--accent);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+        .book-page .page-entry-content{line-height:2.05;color:var(--ink);font-size:1em;white-space:pre-wrap;text-indent:2em;word-break:break-word}
+        .book-page .page-meta{font-size:0.78em;color:var(--ink-light);margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+        .book-nav{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px;user-select:none}
+        .book-nav-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--cream-dark);background:var(--paper);cursor:pointer;font-size:1.1em;color:var(--ink);transition:all 0.25s;display:flex;align-items:center;justify-content:center}
+        .book-nav-btn:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+        .book-nav-btn:disabled{opacity:0.3;cursor:default}
+        .book-page-indicator{font-family:'Ma Shan Zheng',cursive;font-size:1.12em;color:var(--ink-light);min-width:78px;text-align:center}
+        .book-swipe-hint{font-size:0.74em;color:var(--ink-light);margin-top:8px;opacity:0.75}
+        .book-empty,.empty-state{text-align:center;padding:56px 20px;color:var(--ink-light)}
+        .empty-emoji{font-size:3.2em;margin-bottom:14px;opacity:0.55}
+        .empty-text{font-family:'Ma Shan Zheng',cursive;font-size:1.35em;margin-bottom:8px}
+
+        /* Lightbox & Toast */
+        .photo-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.86);z-index:400;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
         .photo-lightbox.active{display:flex}
         .photo-lightbox img{max-width:92vw;max-height:92vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
-        /* 列表卡片照片标记 */
-        .entry-photo-badge{font-size:11px;color:var(--accent);margin-left:6px}
-        .entry-thumbs{display:flex;gap:4px;margin-top:6px}
-        .entry-thumbs img{width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--cream-dark)}
+        .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;font-size:0.88em;box-shadow:0 6px 20px var(--shadow-deep);z-index:500;opacity:0;pointer-events:none;transition:all 0.25s;max-width:90vw;text-align:center}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .toast.error{background:var(--danger);color:#fff}
+
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{animation:fadeIn 0.35s ease}
+        @keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+        .slide-in{animation:slideIn 0.45s ease}
+        @media(max-width:960px){
+            .main-content{flex-direction:column;padding:16px}
+            .left-sidebar{flex:1;position:static}
+            .meta-row{grid-template-columns:1fr}
+            .format-grid,.export-scope-cards{grid-template-columns:1fr}
+            .stats-grid{grid-template-columns:repeat(2,1fr)}
+            .book-page{padding:26px 24px 26px 32px}
+        }
+        ::-webkit-scrollbar{width:7px;height:7px}
+        ::-webkit-scrollbar-track{background:var(--cream)}
+        ::-webkit-scrollbar-thumb{background:var(--accent-soft);border-radius:4px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
     </style>
 </head>
 <body>
+    <!-- 登录页 -->
     <div class="login-container" id="loginPage">
         <div class="login-book fade-in">
             <h1 class="login-title">暖心手账</h1>
             <p class="login-subtitle">记录生活中的每一份温暖</p>
             <div id="loginForm">
-                <div class="form-group"><label class="form-label">账号</label><input type="text" class="form-input" id="loginUsername" placeholder="请输入您的账号"></div>
-                <div class="form-group"><label class="form-label">密码</label><input type="password" class="form-input" id="loginPassword" placeholder="请输入密码"></div>
+                <div class="form-group"><label class="form-label">账号</label><input type="text" class="form-input" id="loginUsername" placeholder="请输入您的账号" onkeydown="if(event.key==='Enter')handleLogin()"></div>
+                <div class="form-group"><label class="form-label">密码</label><input type="password" class="form-input" id="loginPassword" placeholder="请输入密码" onkeydown="if(event.key==='Enter')handleLogin()"></div>
                 <p class="error-msg" id="loginError">账号或密码错误</p>
                 <button class="btn btn-primary" onclick="handleLogin()">开启日记本</button>
                 <button class="btn btn-secondary" onclick="showRegister()">新建账号</button>
@@ -168,43 +341,98 @@
             <div id="registerForm" style="display:none;">
                 <div class="form-group"><label class="form-label">新账号</label><input type="text" class="form-input" id="regUsername" placeholder="创建账号名称"></div>
                 <div class="form-group"><label class="form-label">密码</label><input type="password" class="form-input" id="regPassword" placeholder="设置密码"></div>
-                <div class="form-group"><label class="form-label">确认密码</label><input type="password" class="form-input" id="regConfirm" placeholder="再次输入密码"></div>
+                <div class="form-group"><label class="form-label">确认密码</label><input type="password" class="form-input" id="regConfirm" placeholder="再次输入密码" onkeydown="if(event.key==='Enter')handleRegister()"></div>
                 <p class="error-msg" id="regError"></p>
                 <button class="btn btn-primary" onclick="handleRegister()">创建日记本</button>
                 <button class="btn btn-secondary" onclick="showLogin()">已有账号</button>
             </div>
         </div>
     </div>
+
+    <!-- 主界面 -->
     <div class="app-container" id="appPage">
         <header class="app-header">
             <div class="app-title">📖 暖心手账</div>
             <div class="user-info">
+                <button class="header-icon-btn" onclick="openExportModal()" title="导出全部或按月日记、备份恢复">📤 导出/备份</button>
+                <button class="header-icon-btn" id="btnDarkMode" onclick="toggleDarkMode()" title="切换夜间护眼模式">🌙</button>
                 <div class="user-avatar" id="userAvatar">👤</div>
                 <span class="user-name" id="displayUsername"></span>
                 <button class="btn-logout" onclick="handleLogout()">退出</button>
             </div>
         </header>
         <main class="main-content">
-            <section class="calendar-section slide-in">
-                <div class="calendar-header">
-                    <div class="calendar-nav">
-                        <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
-                        <span class="current-month" id="currentMonth">2026年5月</span>
-                        <button class="nav-btn" onclick="changeMonth(1)">▶</button>
+            <aside class="left-sidebar slide-in">
+                <section class="calendar-section">
+                    <div class="calendar-header">
+                        <div class="calendar-nav">
+                            <button class="nav-btn" onclick="changeMonth(-1)" title="上个月">◀</button>
+                            <span class="current-month" id="currentMonth">2026年12月</span>
+                            <button class="nav-btn" onclick="changeMonth(1)" title="下个月">▶</button>
+                        </div>
+                        <button class="btn-today" onclick="jumpToToday()">回到今天</button>
                     </div>
-                </div>
-                <div class="weekdays"><div class="weekday">日</div><div class="weekday">一</div><div class="weekday">二</div><div class="weekday">三</div><div class="weekday">四</div><div class="weekday">五</div><div class="weekday">六</div></div>
-                <div class="calendar-grid" id="calendarGrid"></div>
-            </section>
+                    <div class="weekdays"><div class="weekday">日</div><div class="weekday">一</div><div class="weekday">二</div><div class="weekday">三</div><div class="weekday">四</div><div class="weekday">五</div><div class="weekday">六</div></div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </section>
+
+                <section class="stats-section">
+                    <div class="stats-title-row">
+                        <span class="stats-title">📊 手账足迹</span>
+                        <button class="stats-toggle-btn" id="statsToggleBtn" onclick="toggleStatsDetails()">心情与标签</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="stat-num" id="statTotalEntries">0</div><div class="stat-label">累计篇数</div></div>
+                        <div class="stat-box"><div class="stat-num" id="statStreak">0</div><div class="stat-label">连续打卡🔥</div></div>
+                        <div class="stat-box"><div class="stat-num" id="statTotalWords">0</div><div class="stat-label">累计字数</div></div>
+                        <div class="stat-box"><div class="stat-num" id="statMonthEntries">0</div><div class="stat-label">本月篇数</div></div>
+                    </div>
+                    <div class="stats-details" id="statsDetails">
+                        <div class="stats-sub-title">常见心情 Top 5</div>
+                        <div class="mood-bars" id="moodBars"></div>
+                        <div class="stats-sub-title">标签云（点击筛选）</div>
+                        <div class="tag-cloud" id="tagCloud"></div>
+                    </div>
+                </section>
+            </aside>
+
             <section class="diary-section">
                 <div class="diary-header">
-                    <h2 class="diary-title" id="diaryMonthTitle">五月手记</h2>
+                    <h2 class="diary-title" id="diaryMonthTitle">十二月手记</h2>
                     <div class="diary-header-btns">
                         <button class="btn-view-toggle active" id="btnListView" onclick="switchView('list')" title="列表视图">📋</button>
                         <button class="btn-view-toggle" id="btnBookView" onclick="switchView('book')" title="翻页视图">📖</button>
                         <button class="btn-new" onclick="openNewEntry()"><span>✏️</span><span>记一笔</span></button>
                     </div>
                 </div>
+
+                <!-- 搜索与筛选 -->
+                <div class="toolbar">
+                    <div class="search-row">
+                        <div class="search-input-wrap">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="search-input" id="searchInput" placeholder="搜索全部日记的标题、正文、标签或地点..." oninput="onSearchInput()">
+                            <button class="search-clear" id="searchClear" onclick="clearSearch()" title="清除搜索">×</button>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <button class="filter-chip active" data-filter="all" onclick="setFilterMode('all')">全部</button>
+                        <button class="filter-chip" data-filter="starred" onclick="setFilterMode('starred')">⭐ 收藏</button>
+                        <button class="filter-chip" data-filter="photos" onclick="setFilterMode('photos')">📷 含照片</button>
+                        <span id="activeTagFilterWrap"></span>
+                        <span class="filter-status" id="filterStatus"></span>
+                    </div>
+                </div>
+
+                <!-- 那年今日回忆卡片 -->
+                <div class="memories-card" id="memoriesCard">
+                    <div class="memories-header">
+                        <span>🕰️ 往日回顾 · 那年今日</span>
+                        <button style="background:none;border:none;color:var(--ink-light);cursor:pointer;font-size:1em" onclick="document.getElementById('memoriesCard').classList.remove('show')" title="收起">×</button>
+                    </div>
+                    <div id="memoriesList"></div>
+                </div>
+
                 <div class="diary-list" id="diaryList"></div>
                 <div class="book-view-container" id="bookView">
                     <div class="book-wrapper">
@@ -217,104 +445,1676 @@
                         <span class="book-page-indicator" id="pageIndicator">第 0/0 页</span>
                         <button class="book-nav-btn" id="bookNextBtn" onclick="flipPage(1)" title="下一页">▶</button>
                     </div>
+                    <div class="book-swipe-hint">支持键盘 ← → 或手机左右滑动翻页</div>
                 </div>
             </section>
         </main>
     </div>
+
+    <!-- 写日记 / 编辑弹窗 -->
     <div class="modal-overlay" id="entryModal">
         <div class="modal-content fade-in">
             <button class="modal-close" onclick="closeModal()">×</button>
             <h3 class="modal-title" id="modalTitle">写下今天的心情</h3>
-            <div class="form-group" style="padding-left:0">
-                <label class="form-label">选择一个表情代表今天</label>
-                <div class="emoji-selector" id="emojiSelector">
-                    <span class="emoji-option selected" data-emoji="📝">📝</span>
-                    <span class="emoji-option" data-emoji="😊">😊</span>
-                    <span class="emoji-option" data-emoji="🥰">🥰</span>
-                    <span class="emoji-option" data-emoji="😌">😌</span>
-                    <span class="emoji-option" data-emoji="🤔">🤔</span>
-                    <span class="emoji-option" data-emoji="😴">😴</span>
-                    <span class="emoji-option" data-emoji="🎉">🎉</span>
-                    <span class="emoji-option" data-emoji="🌸">🌸</span>
-                    <span class="emoji-option" data-emoji="☕">☕</span>
-                    <span class="emoji-option" data-emoji="📚">📚</span>
-                    <span class="emoji-option" data-emoji="🎵">🎵</span>
-                    <span class="emoji-option" data-emoji="🌙">🌙</span>
+
+            <div class="draft-notice" id="draftNotice">
+                <span>检测到上次未保存的草稿，已为你自动恢复</span>
+                <button onclick="discardDraft()">放弃草稿</button>
+            </div>
+
+            <div class="form-group flush">
+                <label class="form-label"><span>选择一个表情代表今天</span><span style="font-weight:400;font-size:0.8em" id="entryDateLabel"></span></label>
+                <div class="emoji-picker-box">
+                    <div class="emoji-picker-top">
+                        <span class="emoji-selected-badge"><span id="selectedEmojiPreview">📝</span><span id="selectedEmojiLabel">随手记</span></span>
+                        <input type="text" class="emoji-search-input" id="emojiSearchInput" placeholder="搜索表情（如：开心、咖啡、雨）" oninput="renderEmojiGrid()">
+                        <div class="emoji-custom-row">
+                            <input type="text" class="emoji-custom-input" id="customEmojiInput" placeholder="自定义" maxlength="6">
+                            <button class="emoji-custom-btn" onclick="applyCustomEmoji()">使用</button>
+                        </div>
+                    </div>
+                    <div class="emoji-tabs" id="emojiTabs"></div>
+                    <div class="emoji-selector" id="emojiSelector"></div>
                 </div>
             </div>
-            <div class="form-group" style="padding-left:0"><label class="form-label">标题</label><input type="text" class="form-input" id="entryTitle" placeholder="给今天起个标题..."></div>
-            <div class="form-group" style="padding-left:0"><label class="form-label">正文</label><textarea class="form-textarea" id="entryContent" placeholder="在这里写下你的故事..."></textarea></div>
-            <div class="form-group" style="padding-left:0"><label class="form-label">照片（最多9张）</label>
+
+            <div class="meta-row">
+                <div>
+                    <label class="form-label">天气</label>
+                    <div class="weather-strip" id="weatherSelector"></div>
+                </div>
+                <div>
+                    <label class="form-label">地点（可选）</label>
+                    <input type="text" class="form-input" id="entryLocation" placeholder="如：家里、咖啡馆、西湖边" oninput="scheduleDraftSave()">
+                </div>
+            </div>
+
+            <div class="form-group flush">
+                <label class="form-label">标题</label>
+                <input type="text" class="form-input" id="entryTitle" placeholder="给今天起个标题..." oninput="scheduleDraftSave()">
+            </div>
+
+            <div class="form-group flush">
+                <label class="form-label">标签（用空格或逗号分隔）</label>
+                <input type="text" class="form-input" id="entryTags" placeholder="如：生活 感恩 读书" oninput="scheduleDraftSave()">
+                <div class="tag-presets" id="tagPresets"></div>
+            </div>
+
+            <div class="star-toggle-row">
+                <button type="button" class="star-checkbox-btn" id="entryStarBtn" onclick="toggleEntryStar()">☆ 收藏这一篇</button>
+            </div>
+
+            <div class="form-group flush">
+                <div class="prompt-bar">
+                    <span class="prompt-label">灵感模板：</span>
+                    <button type="button" class="prompt-btn" onclick="insertTemplate('three')">晨晚三问</button>
+                    <button type="button" class="prompt-btn" onclick="insertTemplate('gratitude')">今日感恩</button>
+                    <button type="button" class="prompt-btn" onclick="insertTemplate('joy')">小确幸</button>
+                    <button type="button" class="prompt-btn" onclick="insertTemplate('review')">每日复盘</button>
+                    <button type="button" class="prompt-btn" onclick="insertRandomPrompt()">🎲 随机灵感</button>
+                </div>
+                <textarea class="form-textarea" id="entryContent" placeholder="在这里写下你的故事..." oninput="onContentInput()"></textarea>
+                <div class="editor-footer-meta">
+                    <span id="draftStatusHint">输入时自动暂存草稿</span>
+                    <span id="entryWordCount">0 字</span>
+                </div>
+            </div>
+
+            <div class="form-group flush">
+                <label class="form-label">照片（最多9张）</label>
                 <div class="photo-preview-grid" id="photoPreviewGrid"></div>
                 <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoSelect(this)">
-                <button class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">📷 添加照片</button>
+                <button type="button" class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">📷 添加照片</button>
             </div>
-            <button class="btn btn-primary" style="margin-left:0;width:100%" onclick="saveEntry()">保存到日记本</button>
+            <button class="btn btn-primary full" onclick="saveEntry()">保存到日记本（Ctrl+S）</button>
         </div>
     </div>
+
+    <!-- 详情弹窗 -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal-content fade-in">
             <button class="modal-close" onclick="closeDetailModal()">×</button>
             <div class="detail-date" id="detailDate"></div>
-            <h3 class="modal-title" id="detailTitle"></h3>
+            <h3 class="modal-title" id="detailTitle" style="margin-bottom:10px"></h3>
+            <div class="detail-meta-tags" id="detailMetaTags"></div>
             <div class="detail-content" id="detailContent"></div>
             <div class="detail-photos" id="detailPhotos"></div>
             <div class="detail-actions">
-                <button class="btn btn-secondary" style="margin-left:0;width:auto" onclick="editEntry()">编辑</button>
-                <button class="btn btn-danger" style="margin-left:0;width:auto" onclick="deleteEntry()">删除</button>
+                <button class="btn btn-secondary compact" id="detailStarBtn" onclick="toggleDetailStar()">☆ 收藏</button>
+                <button class="btn btn-secondary compact" onclick="editEntry()">✏️ 编辑</button>
+                <button class="btn btn-danger" onclick="deleteEntry()">🗑 删除</button>
             </div>
         </div>
     </div>
+
+    <!-- 导出 / 备份 / 设置弹窗 -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content fade-in">
+            <button class="modal-close" onclick="closeExportModal()">×</button>
+            <h3 class="modal-title">📤 导出日记与备份</h3>
+
+            <div class="form-group flush">
+                <label class="form-label">1. 选择导出范围</label>
+                <div class="export-scope-cards">
+                    <div class="export-card active" id="scopeAllCard" onclick="setExportScope('all')">
+                        <div class="ec-title">📚 全部日记</div>
+                        <div class="ec-desc">导出该账号下的所有记录</div>
+                    </div>
+                    <div class="export-card" id="scopeMonthCard" onclick="setExportScope('month')">
+                        <div class="ec-title">📅 按月份导出</div>
+                        <div class="ec-desc">仅导出选定月份的日记</div>
+                    </div>
+                </div>
+                <div id="exportMonthSelectWrap" style="display:none;margin-bottom:12px">
+                    <select class="form-select" id="exportMonthSelect" onchange="updateExportSummary()"></select>
+                </div>
+            </div>
+
+            <div class="form-group flush">
+                <label class="form-label">2. 选择导出格式</label>
+                <div class="format-grid">
+                    <div class="format-opt active" data-fmt="html" onclick="setExportFormat('html')">
+                        <div class="fo-name">📖 精美排版 HTML（可存 PDF）</div>
+                        <div class="fo-sub">保留暖纸配色与照片，浏览器可打印为 PDF</div>
+                    </div>
+                    <div class="format-opt" data-fmt="md" onclick="setExportFormat('md')">
+                        <div class="fo-name">📝 Markdown（.md）</div>
+                        <div class="fo-sub">适合导入 Notion / Obsidian / Typora</div>
+                    </div>
+                    <div class="format-opt" data-fmt="txt" onclick="setExportFormat('txt')">
+                        <div class="fo-name">📄 纯文本（.txt）</div>
+                        <div class="fo-sub">通用干净文本，任何设备都能直接看</div>
+                    </div>
+                    <div class="format-opt" data-fmt="json" onclick="setExportFormat('json')">
+                        <div class="fo-name">💾 完整备份 JSON</div>
+                        <div class="fo-sub">含全部字段与可选照片，可用于导入恢复</div>
+                    </div>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84em;color:var(--ink-light);cursor:pointer">
+                    <input type="checkbox" id="exportIncludePhotos" checked onchange="updateExportSummary()">
+                    包含照片（HTML / JSON 格式生效）
+                </label>
+            </div>
+
+            <div class="export-summary" id="exportSummary">正在统计...</div>
+            <button class="btn btn-primary full" id="btnDoExport" onclick="performExport()">开始导出下载</button>
+
+            <hr class="section-divider">
+
+            <div class="form-group flush">
+                <label class="form-label">📥 导入恢复备份（JSON）</label>
+                <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" onchange="handleImportBackup(this)">
+                <div class="backup-tools">
+                    <button class="btn btn-secondary compact" onclick="document.getElementById('importFileInput').click()">选择备份文件并合并导入</button>
+                </div>
+                <p style="font-size:0.76em;color:var(--ink-light);margin-top:6px">采用安全合并模式：已存在的同 ID 日记不会重复添加，也不会清空现有记录。</p>
+            </div>
+
+            <hr class="section-divider">
+
+            <div class="form-group flush" style="margin-bottom:0">
+                <label class="form-label">🔐 修改当前账号密码</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center">
+                    <input type="password" class="form-input" id="oldPwdInput" placeholder="原密码">
+                    <input type="password" class="form-input" id="newPwdInput" placeholder="新密码（至少4位）">
+                    <button class="btn btn-secondary compact" onclick="handleChangePassword()">修改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="photo-lightbox" id="photoLightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="照片"></div>
+    <div class="toast" id="toast"></div>
+
     <script>
-        let users=JSON.parse(localStorage.getItem('diaryUsers'))||{},currentUser=null,currentDate=new Date(),selectedDate=null,selectedEmoji='📝',editingEntryId=null,viewingEntryId=null,bookViewMode=false,currentBookPage=0,bookPages=[],pendingPhotos=[];
+        // ── 表情包库（分类 + 中文名搜索）──
+        const EMOJI_CATEGORIES = [
+            {
+                id: 'recent', name: '常用', items: []
+            },
+            {
+                id: 'mood', name: '心情', items: [
+                    ['😊','开心'],['😄','大笑'],['😁','咧嘴笑'],['🥰','超幸福'],['😍','心动'],['🤩','惊艳'],['😘','亲亲'],['😌','平静'],
+                    ['☺️','温暖'],['🙂','微笑'],['🤗','拥抱'],['😇','小确幸'],['🥳','庆祝'],['😎','酷爽'],['🤠','自在'],['🤭','窃喜'],
+                    ['🤔','思考'],['🧐','琢磨'],['😐','一般'],['😑','无语'],['🙄','无奈'],['😒','撇嘴'],['😔','低落'],['😕','困惑'],
+                    ['🥺','委屈'],['😢','难过'],['😭','大哭'],['😤','气呼呼'],['😡','生气'],['😰','焦虑'],['😨','害怕'],['😱','震惊'],
+                    ['😩','好累'],['🥱','犯困'],['😴','想睡'],['🤒','生病']
+                ]
+            },
+            {
+                id: 'life', name: '日常', items: [
+                    ['📝','随手记'],['✍️','写作'],['📖','阅读'],['📚','学习'],['💻','工作'],['🎯','专注'],['💡','灵感'],['🎨','画画'],
+                    ['🎵','听歌'],['🎧','耳机'],['🎬','电影'],['🎮','游戏'],['📸','拍照'],['🧳','旅行'],['🚶','散步'],['🏃','跑步'],
+                    ['🧘','冥想'],['🚴','骑行'],['🏋️','健身'],['🛁','泡澡'],['🧹','整理'],['🛍️','购物'],['💤','休息'],['🎉','聚会']
+                ]
+            },
+            {
+                id: 'food', name: '美食', items: [
+                    ['☕','咖啡'],['🧋','奶茶'],['🍵','喝茶'],['🥛','牛奶'],['🧃','果汁'],['🍺','小酌'],['🍷','红酒'],['🍰','蛋糕'],
+                    ['🧁','甜点'],['🍩','甜甜圈'],['🍪','饼干'],['🍦','冰淇淋'],['🍜','拉面'],['🍲','火锅'],['🍚','干饭'],['🍱','便当'],
+                    ['🍕','披萨'],['🍔','汉堡'],['🍓','草莓'],['🍉','西瓜']
+                ]
+            },
+            {
+                id: 'nature', name: '自然', items: [
+                    ['🌸','樱花'],['🌺','扶桑'],['🌻','向日葵'],['🌷','郁金香'],['🌹','玫瑰'],['🌼','小雏菊'],['🍀','幸运草'],['🌿','新绿'],
+                    ['🍁','枫叶'],['🍂','落叶'],['🌲','松树'],['🌈','彩虹'],['☀️','晴天'],['⛅','多云'],['☁️','阴天'],['🌧️','下雨'],
+                    ['⛈️','雷雨'],['❄️','飘雪'],['🌙','晚安'],['⭐','星星'],['✨','闪耀'],['🌊','看海']
+                ]
+            },
+            {
+                id: 'symbol', name: '祝福', items: [
+                    ['❤️','爱心'],['🧡','暖心'],['💛','元气'],['💚','治愈'],['💙','沉静'],['💜','浪漫'],['🤍','纯净'],['💖','怦然'],
+                    ['💯','满分'],['🔥','燃起来'],['🎁','礼物'],['🏆','成就'],['🎀','少女心'],['🎈','气球'],['🕯️','烛光'],['🏮','灯火'],
+                    ['🚀','起飞'],['⏳','时光']
+                ]
+            }
+        ];
 
-        // ── 照片存储（IndexedDB）──
-        let photoDB=null;
-        function openPhotoDB(){return new Promise(function(resolve,reject){if(photoDB){resolve(photoDB);return}var req=indexedDB.open('diaryPhotos',1);req.onupgradeneeded=function(e){var db=e.target.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos')};req.onsuccess=function(e){photoDB=e.target.result;resolve(photoDB)};req.onerror=function(e){reject(e)}})}
-        function savePhotoToDB(id,dataUrl){return openPhotoDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(dataUrl,id);tx.oncomplete=function(){resolve()};tx.onerror=function(e){reject(e)}})})}
-        function getPhotoFromDB(id){return openPhotoDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos','readonly');var req=tx.objectStore('photos').get(id);req.onsuccess=function(){resolve(req.result)};req.onerror=function(e){reject(e)}})})}
-        function deletePhotoFromDB(id){return openPhotoDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('photos','readwrite');tx.objectStore('photos').delete(id);tx.oncomplete=function(){resolve()};tx.onerror=function(e){reject(e)}})})}
+        const WEATHER_OPTIONS = [
+            { val: '', label: '不选', tip: '不记录天气' },
+            { val: '☀️', label: '☀️', tip: '晴' },
+            { val: '⛅', label: '⛅', tip: '多云' },
+            { val: '☁️', label: '☁️', tip: '阴' },
+            { val: '🌧️', label: '🌧️', tip: '雨' },
+            { val: '⛈️', label: '⛈️', tip: '雷雨' },
+            { val: '🌨️', label: '🌨️', tip: '雪' },
+            { val: '🌫️', label: '🌫️', tip: '雾' },
+            { val: '🌬️', label: '🌬️', tip: '风' }
+        ];
 
-        // ── 照片压缩（canvas 缩到最长边1280，JPEG质量0.8）──
-        function compressImage(file){return new Promise(function(resolve,reject){var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){var maxSize=1280,w=img.width,h=img.height;if(w>maxSize||h>maxSize){var r=Math.min(maxSize/w,maxSize/h);w=Math.round(w*r);h=Math.round(h*r)}var canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);resolve(canvas.toDataURL('image/jpeg',0.8))};img.onerror=reject;img.src=e.target.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+        const PRESET_TAGS = ['生活', '工作', '学习', '旅行', '读书', '美食', '感悟', '感恩', '运动', '家人', '朋友'];
 
-        // ── 照片选择与预览 ──
-        function handlePhotoSelect(input){var files=input.files;if(!files.length)return;var remain=9-pendingPhotos.length;if(remain<=0){alert('最多上传9张照片');input.value='';return}var list=Array.prototype.slice.call(files,0,remain);Promise.all(list.map(compressImage)).then(function(results){results.forEach(function(dataUrl){if(pendingPhotos.length>=9)return;pendingPhotos.push({id:'p'+Date.now().toString()+Math.random().toString(36).slice(2,6),dataUrl:dataUrl})});renderPhotoPreview()});input.value=''}
-        function renderPhotoPreview(){var grid=document.getElementById('photoPreviewGrid');var html='';pendingPhotos.forEach(function(p,i){html+='<div class="photo-preview-item"><img src="'+p.dataUrl+'" alt="照片"><button class="photo-remove" onclick="removePendingPhoto('+i+')" title="删除">×</button></div>'});if(pendingPhotos.length<9){html+='<div class="photo-add-tile" onclick="document.getElementById(\'photoInput\').click()"><span style="font-size:22px">＋</span>添加</div>'}grid.innerHTML=html}
-        function removePendingPhoto(i){pendingPhotos.splice(i,1);renderPhotoPreview()}
-        function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('photoLightbox').classList.add('active')}
-        function closeLightbox(){document.getElementById('photoLightbox').classList.remove('active')}
-        window.onload=function(){const savedUser=localStorage.getItem('currentDiaryUser');if(savedUser&&users[savedUser]){currentUser=savedUser;showApp()}};
-        function handleLogin(){const username=document.getElementById('loginUsername').value.trim(),password=document.getElementById('loginPassword').value;if(!username||!password){showError('loginError','请填写账号和密码');return}if(users[username]&&users[username].password===password){currentUser=username;localStorage.setItem('currentDiaryUser',username);showApp()}else{showError('loginError','账号或密码错误')}}
-        function handleRegister(){const username=document.getElementById('regUsername').value.trim(),password=document.getElementById('regPassword').value,confirm=document.getElementById('regConfirm').value;if(!username||!password){showError('regError','请填写完整信息');return}if(users[username]){showError('regError','该账号已存在');return}if(password!==confirm){showError('regError','两次密码不一致');return}users[username]={password:password,entries:{}};localStorage.setItem('diaryUsers',JSON.stringify(users));currentUser=username;localStorage.setItem('currentDiaryUser',username);showApp()}
-        function showError(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',3000)}
-        function showRegister(){document.getElementById('loginForm').style.display='none';document.getElementById('registerForm').style.display='block'}
-        function showLogin(){document.getElementById('registerForm').style.display='none';document.getElementById('loginForm').style.display='block'}
-        function showApp(){document.getElementById('loginPage').style.display='none';document.getElementById('appPage').style.display='block';document.getElementById('displayUsername').textContent=currentUser;document.getElementById('userAvatar').textContent=currentUser.charAt(0).toUpperCase();renderCalendar();if(bookViewMode){renderBookView()}else{renderDiaryList()}}
-        function handleLogout(){currentUser=null;localStorage.removeItem('currentDiaryUser');location.reload()}
-        function getMonthEntries(year,month){if(!currentUser||!users[currentUser])return{};const entries=users[currentUser].entries||{},result={};Object.keys(entries).forEach(dateKey=>{const[y,m]=dateKey.split('-').map(Number);if(y===year&&m===month)result[dateKey]=entries[dateKey]});return result}
-        function renderCalendar(){const year=currentDate.getFullYear(),month=currentDate.getMonth();document.getElementById('currentMonth').textContent=`${year}年${month+1}月`;document.getElementById('diaryMonthTitle').textContent=`${month+1}月手记`;const firstDay=new Date(year,month,1),lastDay=new Date(year,month+1,0),startPadding=firstDay.getDay(),daysInMonth=lastDay.getDate(),prevMonthLastDay=new Date(year,month,0).getDate();let html='';const monthEntries=getMonthEntries(year,month+1);for(let i=startPadding-1;i>=0;i--){html+=`<div class="calendar-day other-month"><div class="day-number">${prevMonthLastDay-i}</div></div>`}const today=new Date();for(let day=1;day<=daysInMonth;day++){const dateKey=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`,dayEntries=monthEntries[dateKey]||[],hasEntry=dayEntries.length>0,emoji=hasEntry?dayEntries[dayEntries.length-1].emoji:'',isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day,isSelected=selectedDate===dateKey;let classes='calendar-day';if(isToday)classes+=' today';if(isSelected)classes+=' selected';html+=`<div class="${classes}" onclick="selectDate('${dateKey}')"><div class="day-number">${day}</div>${hasEntry?`<div class="day-emoji">${emoji}</div>`:''}</div>`}const remaining=(7-((startPadding+daysInMonth)%7))%7;for(let i=1;i<=remaining;i++){html+=`<div class="calendar-day other-month"><div class="day-number">${i}</div></div>`}document.getElementById('calendarGrid').innerHTML=html}
-        function changeMonth(delta){currentDate.setMonth(currentDate.getMonth()+delta);currentBookPage=0;bookPages=[];renderCalendar();if(bookViewMode){renderBookView()}else{renderDiaryList()}}
-        function selectDate(dateKey){selectedDate=dateKey;renderCalendar();const element=document.getElementById(`group-${dateKey}`);if(element){element.scrollIntoView({behavior:'smooth',block:'center'});element.style.transform='scale(1.02)';setTimeout(()=>element.style.transform='',1000)}else{openNewEntry(dateKey)}}
-        function renderDiaryList(){const year=currentDate.getFullYear(),month=currentDate.getMonth()+1,entries=getMonthEntries(year,month),sortedDates=Object.keys(entries).sort().reverse();if(sortedDates.length===0){document.getElementById('diaryList').innerHTML=`<div class="empty-state fade-in"><div class="empty-emoji">🌿</div><div class="empty-text">这个月还没有记录</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>`;return}let html='';const weekdays=['周日','周一','周二','周三','周四','周五','周六'];sortedDates.forEach(dateKey=>{const[y,m,d]=dateKey.split('-').map(Number),date=new Date(y,m-1,d),dayEntries=entries[dateKey].sort((a,b)=>b.timestamp-a.timestamp);html+=`<div class="date-group fade-in" id="group-${dateKey}"><div class="date-header"><span class="date-badge">${m}月${d}日</span><span class="date-weekday">${weekdays[date.getDay()]}</span></div><div class="entries-list">`;dayEntries.forEach(entry=>{const time=new Date(entry.timestamp).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});html+=`<div class="entry-card" onclick="viewEntry('${dateKey}','${entry.id}')"><div class="entry-emoji">${entry.emoji}</div><div class="entry-content"><div class="entry-title">${entry.title||'无标题'}${entry.photos&&entry.photos.length?'<span class="entry-photo-badge">📷'+entry.photos.length+'</span>':''}</div><div class="entry-preview">${entry.content.substring(0,50)}${entry.content.length>50?'...':''}</div></div><div class="entry-time">${time}</div></div>`});html+=`</div></div>`});document.getElementById('diaryList').innerHTML=html}
-        document.querySelectorAll('.emoji-option').forEach(option=>{option.addEventListener('click',function(){document.querySelectorAll('.emoji-option').forEach(o=>o.classList.remove('selected'));this.classList.add('selected');selectedEmoji=this.dataset.emoji})});
-        function openNewEntry(dateKey){editingEntryId=null;selectedEmoji='📝';document.querySelectorAll('.emoji-option').forEach(o=>o.classList.remove('selected'));document.querySelector('[data-emoji="📝"]').classList.add('selected');if(dateKey){selectedDate=dateKey}else if(!selectedDate){const now=new Date();selectedDate=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}document.getElementById('modalTitle').textContent='写下今天的心情';document.getElementById('entryTitle').value='';document.getElementById('entryContent').value='';pendingPhotos=[];renderPhotoPreview();document.getElementById('entryModal').classList.add('active')}
-        async function saveEntry(){const title=document.getElementById('entryTitle').value.trim(),content=document.getElementById('entryContent').value.trim();if(!content){alert('请写下一些内容吧');return}if(!users[currentUser].entries)users[currentUser].entries={};if(!users[currentUser].entries[selectedDate])users[currentUser].entries[selectedDate]=[];var photoIds=[];try{for(var i=0;i<pendingPhotos.length;i++){await savePhotoToDB(pendingPhotos[i].id,pendingPhotos[i].dataUrl);photoIds.push(pendingPhotos[i].id)}}catch(e){console.error('照片保存失败',e)}if(editingEntryId){const entry=users[currentUser].entries[selectedDate].find(e=>e.id===editingEntryId);if(entry){entry.title=title;entry.content=content;entry.emoji=selectedEmoji;entry.photos=photoIds}}else{users[currentUser].entries[selectedDate].push({id:Date.now().toString(),title:title,content:content,emoji:selectedEmoji,timestamp:Date.now(),photos:photoIds})}localStorage.setItem('diaryUsers',JSON.stringify(users));pendingPhotos=[];renderPhotoPreview();closeModal();renderCalendar();if(bookViewMode){renderBookView()}else{renderDiaryList()}}
-        function viewEntry(dateKey,entryId){const entry=users[currentUser].entries[dateKey].find(e=>e.id===entryId);if(!entry)return;viewingEntryId=entryId;selectedDate=dateKey;const[y,m,d]=dateKey.split('-').map(Number),date=new Date(y,m-1,d),weekdays=['周日','周一','周二','周三','周四','周五','周六'];document.getElementById('detailDate').innerHTML=`<span style="font-size:1.5em">${entry.emoji}</span> ${y}年${m}月${d}日 ${weekdays[date.getDay()]}`;document.getElementById('detailTitle').textContent=entry.title||'无标题';document.getElementById('detailContent').textContent=entry.content;var photosBox=document.getElementById('detailPhotos');photosBox.innerHTML='';var ids=entry.photos||[];if(ids.length){Promise.all(ids.map(getPhotoFromDB)).then(function(dataUrls){var html='';dataUrls.forEach(function(src){if(src)html+='<img src="'+src+'" onclick="openLightbox(\''+src+'\')" alt="照片">'});photosBox.innerHTML=html})}document.getElementById('detailModal').classList.add('active')}
-        function editEntry(){const entry=users[currentUser].entries[selectedDate].find(e=>e.id===viewingEntryId);if(!entry)return;editingEntryId=viewingEntryId;selectedEmoji=entry.emoji;document.querySelectorAll('.emoji-option').forEach(o=>{o.classList.toggle('selected',o.dataset.emoji===entry.emoji)});document.getElementById('modalTitle').textContent='编辑日记';document.getElementById('entryTitle').value=entry.title;document.getElementById('entryContent').value=entry.content;pendingPhotos=[];var ids=entry.photos||[];if(ids.length){Promise.all(ids.map(function(id){return getPhotoFromDB(id).then(function(dataUrl){return dataUrl?{id:id,dataUrl:dataUrl}:null})})).then(function(results){pendingPhotos=results.filter(Boolean);renderPhotoPreview()})}else{renderPhotoPreview()}closeDetailModal();document.getElementById('entryModal').classList.add('active')}
-        function deleteEntry(){if(!confirm('确定要删除这篇日记吗？'))return;var entry=users[currentUser].entries[selectedDate].find(e=>e.id===viewingEntryId);var ids=entry?entry.photos||[]:[];ids.forEach(deletePhotoFromDB);const entries=users[currentUser].entries[selectedDate];users[currentUser].entries[selectedDate]=entries.filter(e=>e.id!==viewingEntryId);if(users[currentUser].entries[selectedDate].length===0)delete users[currentUser].entries[selectedDate];localStorage.setItem('diaryUsers',JSON.stringify(users));closeDetailModal();renderCalendar();if(bookViewMode){renderBookView()}else{renderDiaryList()}}
-        function closeModal(){document.getElementById('entryModal').classList.remove('active')}
-        function closeDetailModal(){document.getElementById('detailModal').classList.remove('active')}
-        document.getElementById('entryModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
-        document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeDetailModal()});
-        document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeDetailModal()}if(bookViewMode){if(e.key==='ArrowLeft'){e.preventDefault();flipPage(-1)}if(e.key==='ArrowRight'){e.preventDefault();flipPage(1)}}});
-        function switchView(mode){bookViewMode=(mode==='book');currentBookPage=0;bookPages=[];document.getElementById('btnListView').classList.toggle('active',!bookViewMode);document.getElementById('btnBookView').classList.toggle('active',bookViewMode);document.getElementById('diaryList').style.display=bookViewMode?'none':'';document.getElementById('bookView').classList.toggle('active',bookViewMode);if(bookViewMode){renderBookView()}else{renderDiaryList()}}
-        function buildBookPages(){const year=currentDate.getFullYear(),month=currentDate.getMonth()+1,entries=getMonthEntries(year,month),sortedDates=Object.keys(entries).sort();bookPages=sortedDates.map(dateKey=>{const[y,m,d]=dateKey.split('-').map(Number),date=new Date(y,m-1,d),dayEntries=entries[dateKey].sort((a,b)=>a.timestamp-b.timestamp);return{dateKey,date,dayEntries}})}
-        function renderBookPageContent(pageIndex){if(bookPages.length===0||pageIndex<0||pageIndex>=bookPages.length){const emptyHtml='<div class="book-empty"><div class="empty-emoji">📖</div><div class="empty-text">这里还没有日记</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>';document.getElementById('bookPage').innerHTML=emptyHtml;return}const page=bookPages[pageIndex],weekdays=['周日','周一','周二','周三','周四','周五','周六'],d=page.date,emoji=page.dayEntries[page.dayEntries.length-1].emoji;let html='<div class="page-header"><div class="page-emoji">'+emoji+'</div><div class="page-date-label">'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+weekdays[d.getDay()]+'</div><div class="page-divider"></div></div><div class="page-entries">';page.dayEntries.forEach(entry=>{const time=new Date(entry.timestamp).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});html+='<div class="page-entry">';if(entry.title){html+='<div class="page-entry-title">'+escHtml2(entry.title)+(entry.photos&&entry.photos.length?'<span class="entry-photo-badge">📷'+entry.photos.length+'</span>':'')+'</div>'}else if(entry.photos&&entry.photos.length){html+='<div class="page-entry-title"><span class="entry-photo-badge">📷'+entry.photos.length+'张照片</span></div>'}html+='<div class="page-entry-content">'+escHtml2(entry.content)+'</div><div class="page-time">'+time+'</div></div>'});html+='</div>';document.getElementById('bookPage').innerHTML=html}
-        function renderBookView(){buildBookPages();if(bookPages.length===0){document.getElementById('bookPage').innerHTML='<div class="book-empty"><div class="empty-emoji">📖</div><div class="empty-text">这个月还没有日记</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>';document.getElementById('pageIndicator').textContent='第 0/0 页';document.getElementById('bookPrevBtn').disabled=true;document.getElementById('bookNextBtn').disabled=true;return}if(currentBookPage>=bookPages.length)currentBookPage=bookPages.length-1;if(currentBookPage<0)currentBookPage=0;renderBookPageContent(currentBookPage);document.getElementById('pageIndicator').textContent='第 '+(currentBookPage+1)+'/'+bookPages.length+' 页';document.getElementById('bookPrevBtn').disabled=currentBookPage===0;document.getElementById('bookNextBtn').disabled=currentBookPage>=bookPages.length-1}
-        function flipPage(direction){if(bookPages.length===0)return;const newPage=currentBookPage+direction;if(newPage<0||newPage>=bookPages.length)return;const book=document.getElementById('book');book.classList.add('flipping-out');setTimeout(()=>{currentBookPage=newPage;renderBookPageContent(currentBookPage);document.getElementById('pageIndicator').textContent='第 '+(currentBookPage+1)+'/'+bookPages.length+' 页';document.getElementById('bookPrevBtn').disabled=currentBookPage===0;document.getElementById('bookNextBtn').disabled=currentBookPage>=bookPages.length-1;book.classList.remove('flipping-out');book.classList.add('flipping-in');setTimeout(()=>{book.classList.remove('flipping-in')},320)},280)}
-        function escHtml2(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+        const WRITING_TEMPLATES = {
+            three: '【今日高光】\n• \n\n【今日收获】\n• \n\n【明日期待】\n• ',
+            gratitude: '今天想感谢的三件小事：\n1. \n2. \n3. ',
+            joy: '✨ 今日小确幸\n\n此刻最让我开心/放松的一件事是：\n\n当时的画面和心情：\n',
+            review: '【完成的事】\n• \n\n【还可以更好的地方】\n• \n\n【给今天的自己一句话】\n'
+        };
+
+        const RANDOM_PROMPTS = [
+            '今天有什么瞬间让你嘴角微微上扬？',
+            '如果给今天起一个电影片名，你会叫它什么？',
+            '最近哪首单曲循环的歌最能代表你此刻的心情？',
+            '今天有没有遇到一个温柔的人，或者做了一件温柔的小事？',
+            '如果可以对一年后的自己说一句话，你想说什么？',
+            '今天吃得最满足的一顿饭是什么？',
+            '放下手机深呼吸十秒钟，你此刻最真实的感受是什么？',
+            '最近有没有哪件曾经焦虑的小事，现在回头看其实没那么严重？',
+            '记录一下今天的天气、窗外的光线，或者空气里的味道。',
+            '本周你为自己做的最值得骄傲的一件事是什么？',
+            '如果明天是完全自由的一天，你最想怎么度过？',
+            '写下一件你一直想尝试但还没开始的小事。',
+            '今天你学到了什么新知识，或者听到了哪句打动你的话？',
+            '有什么让你觉得“活着真好”的小细节吗？',
+            '给今天辛苦的自己写一句夸奖吧！'
+        ];
+
+        // ── 全局状态 ──
+        let users = JSON.parse(localStorage.getItem('diaryUsers')) || {};
+        let currentUser = null;
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedEmoji = '📝';
+        let selectedWeather = '';
+        let selectedStarred = false;
+        let activeEmojiCategory = 'mood';
+        let editingEntryId = null;
+        let viewingEntryId = null;
+        let bookViewMode = false;
+        let currentBookPage = 0;
+        let bookPages = [];
+        let pendingPhotos = [];
+        let searchQuery = '';
+        let filterMode = 'all'; // all | starred | photos
+        let activeTagFilter = '';
+        let exportScope = 'all'; // all | month
+        let exportFormat = 'html'; // html | md | txt | json
+        let draftSaveTimer = null;
+        let toastTimer = null;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        // ── IndexedDB 照片存储 ──
+        let photoDB = null;
+        function openPhotoDB() {
+            return new Promise((resolve, reject) => {
+                if (photoDB) { resolve(photoDB); return; }
+                const req = indexedDB.open('diaryPhotos', 1);
+                req.onupgradeneeded = e => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos');
+                };
+                req.onsuccess = e => { photoDB = e.target.result; resolve(photoDB); };
+                req.onerror = e => reject(e);
+            });
+        }
+        function savePhotoToDB(id, dataUrl) {
+            return openPhotoDB().then(db => new Promise((resolve, reject) => {
+                const tx = db.transaction('photos', 'readwrite');
+                tx.objectStore('photos').put(dataUrl, id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = e => reject(e);
+            }));
+        }
+        function getPhotoFromDB(id) {
+            return openPhotoDB().then(db => new Promise((resolve, reject) => {
+                const tx = db.transaction('photos', 'readonly');
+                const req = tx.objectStore('photos').get(id);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = e => reject(e);
+            }));
+        }
+        function deletePhotoFromDB(id) {
+            return openPhotoDB().then(db => new Promise((resolve, reject) => {
+                const tx = db.transaction('photos', 'readwrite');
+                tx.objectStore('photos').delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = e => reject(e);
+            }));
+        }
+
+        // ── 工具函数 ──
+        function escHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function formatDateKey(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function getWeekdayName(dateKey) {
+            const [y, m, d] = dateKey.split('-').map(Number);
+            const names = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+            return names[new Date(y, m - 1, d).getDay()];
+        }
+        function countWords(text) {
+            if (!text) return 0;
+            return text.replace(/\s+/g, '').length;
+        }
+        function parseTags(str) {
+            if (!str) return [];
+            const seen = new Set();
+            return str.split(/[,，、\s#]+/)
+                .map(t => t.trim())
+                .filter(t => {
+                    if (!t || seen.has(t)) return false;
+                    seen.add(t);
+                    return true;
+                })
+                .slice(0, 12);
+        }
+        function showToast(msg, type) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.className = 'toast show' + (type === 'error' ? ' error' : '');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2400);
+        }
+        function saveUsers() {
+            localStorage.setItem('diaryUsers', JSON.stringify(users));
+        }
+
+        // ── 夜间暖灯模式 ──
+        function loadDarkMode() {
+            const on = localStorage.getItem('diaryDarkMode') === '1';
+            document.body.classList.toggle('dark-mode', on);
+            const btn = document.getElementById('btnDarkMode');
+            if (btn) btn.textContent = on ? '☀️' : '🌙';
+        }
+        function toggleDarkMode() {
+            const on = !document.body.classList.contains('dark-mode');
+            document.body.classList.toggle('dark-mode', on);
+            localStorage.setItem('diaryDarkMode', on ? '1' : '0');
+            document.getElementById('btnDarkMode').textContent = on ? '☀️' : '🌙';
+        }
+
+        // ── 表情包选择器 ──
+        function getRecentEmojis() {
+            try {
+                const list = JSON.parse(localStorage.getItem('diaryRecentEmojis') || '[]');
+                return Array.isArray(list) ? list : [];
+            } catch (e) { return []; }
+        }
+        function pushRecentEmoji(emoji) {
+            let list = getRecentEmojis().filter(e => e !== emoji);
+            list.unshift(emoji);
+            if (list.length > 16) list = list.slice(0, 16);
+            try { localStorage.setItem('diaryRecentEmojis', JSON.stringify(list)); } catch (e) {}
+        }
+        function findEmojiLabel(emoji) {
+            for (const cat of EMOJI_CATEGORIES) {
+                for (const item of cat.items) {
+                    if (item[0] === emoji) return item[1];
+                }
+            }
+            return '自定义';
+        }
+        function setSelectedEmoji(emoji, recordRecent) {
+            selectedEmoji = emoji || '📝';
+            document.getElementById('selectedEmojiPreview').textContent = selectedEmoji;
+            document.getElementById('selectedEmojiLabel').textContent = findEmojiLabel(selectedEmoji);
+            if (recordRecent) pushRecentEmoji(selectedEmoji);
+            document.querySelectorAll('.emoji-option').forEach(o => {
+                o.classList.toggle('selected', o.dataset.emoji === selectedEmoji);
+            });
+        }
+        function applyCustomEmoji() {
+            const input = document.getElementById('customEmojiInput');
+            const val = input.value.trim();
+            if (!val) { showToast('请输入或粘贴一个表情', 'error'); return; }
+            setSelectedEmoji(val, true);
+            input.value = '';
+            renderEmojiTabs();
+            renderEmojiGrid();
+            scheduleDraftSave();
+        }
+        function renderEmojiTabs() {
+            const tabsEl = document.getElementById('emojiTabs');
+            tabsEl.innerHTML = EMOJI_CATEGORIES.map(c =>
+                `<button type="button" class="emoji-tab${activeEmojiCategory === c.id ? ' active' : ''}" onclick="switchEmojiTab('${c.id}')">${c.name}</button>`
+            ).join('');
+        }
+        function switchEmojiTab(catId) {
+            activeEmojiCategory = catId;
+            document.getElementById('emojiSearchInput').value = '';
+            renderEmojiTabs();
+            renderEmojiGrid();
+        }
+        function renderEmojiGrid() {
+            const q = (document.getElementById('emojiSearchInput').value || '').trim().toLowerCase();
+            let list = [];
+            if (q) {
+                const seen = new Set();
+                EMOJI_CATEGORIES.forEach(cat => {
+                    if (cat.id === 'recent') return;
+                    cat.items.forEach(([em, label]) => {
+                        if (!seen.has(em) && (label.toLowerCase().includes(q) || em.includes(q))) {
+                            seen.add(em);
+                            list.push([em, label]);
+                        }
+                    });
+                });
+            } else if (activeEmojiCategory === 'recent') {
+                const recent = getRecentEmojis();
+                list = recent.length
+                    ? recent.map(em => [em, findEmojiLabel(em)])
+                    : [['📝','随手记'],['😊','开心'],['🥰','超幸福'],['😌','平静'],['☕','咖啡'],['🌸','樱花'],['🌙','晚安'],['🎉','庆祝']];
+            } else {
+                const cat = EMOJI_CATEGORIES.find(c => c.id === activeEmojiCategory) || EMOJI_CATEGORIES[1];
+                list = cat.items;
+            }
+            const grid = document.getElementById('emojiSelector');
+            if (list.length === 0) {
+                grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;font-size:0.82em;color:var(--ink-light);padding:14px">没找到匹配的表情，试试在右侧输入自定义表情</div>';
+                return;
+            }
+            grid.innerHTML = list.map(([em, label]) =>
+                `<span class="emoji-option${selectedEmoji === em ? ' selected' : ''}" data-emoji="${escHtml(em)}" title="${escHtml(label)}" onclick="pickEmoji(this.dataset.emoji)">${escHtml(em)}</span>`
+            ).join('');
+        }
+        function pickEmoji(em) {
+            setSelectedEmoji(em, true);
+            scheduleDraftSave();
+        }
+
+        // ── 天气 & 标签预设 ──
+        function renderWeatherSelector() {
+            const el = document.getElementById('weatherSelector');
+            el.innerHTML = WEATHER_OPTIONS.map(w =>
+                `<button type="button" class="weather-opt${selectedWeather === w.val ? ' selected' : ''}" title="${w.tip}" onclick="selectWeather('${w.val}')">${w.val || '无'}</button>`
+            ).join('');
+        }
+        function selectWeather(val) {
+            selectedWeather = val;
+            renderWeatherSelector();
+            scheduleDraftSave();
+        }
+        function renderTagPresets() {
+            const el = document.getElementById('tagPresets');
+            el.innerHTML = PRESET_TAGS.map(t =>
+                `<span class="tag-preset" onclick="appendTagPreset('${t}')">+${t}</span>`
+            ).join('');
+        }
+        function appendTagPreset(tag) {
+            const input = document.getElementById('entryTags');
+            const tags = parseTags(input.value);
+            if (!tags.includes(tag)) tags.push(tag);
+            input.value = tags.join(' ');
+            scheduleDraftSave();
+        }
+        function toggleEntryStar() {
+            selectedStarred = !selectedStarred;
+            const btn = document.getElementById('entryStarBtn');
+            btn.classList.toggle('active', selectedStarred);
+            btn.textContent = selectedStarred ? '⭐ 已收藏这一篇' : '☆ 收藏这一篇';
+            scheduleDraftSave();
+        }
+
+        // ── 灵感模板 ──
+        function insertTemplate(key) {
+            const ta = document.getElementById('entryContent');
+            const tpl = WRITING_TEMPLATES[key];
+            if (!tpl) return;
+            ta.value = ta.value.trim() ? (ta.value.trim() + '\n\n' + tpl) : tpl;
+            onContentInput();
+            ta.focus();
+        }
+        function insertRandomPrompt() {
+            const prompt = RANDOM_PROMPTS[Math.floor(Math.random() * RANDOM_PROMPTS.length)];
+            const ta = document.getElementById('entryContent');
+            const line = `💭 ${prompt}\n`;
+            ta.value = ta.value.trim() ? (ta.value.trim() + '\n\n' + line) : line;
+            onContentInput();
+            ta.focus();
+        }
+
+        // ── 自动草稿暂存 ──
+        function getDraftKey() {
+            return `diaryDraft_${currentUser}_${selectedDate || 'today'}`;
+        }
+        function onContentInput() {
+            updateWordCount();
+            scheduleDraftSave();
+        }
+        function updateWordCount() {
+            const n = countWords(document.getElementById('entryContent').value);
+            document.getElementById('entryWordCount').textContent = `${n} 字`;
+        }
+        function scheduleDraftSave() {
+            if (editingEntryId || !currentUser) return;
+            if (draftSaveTimer) clearTimeout(draftSaveTimer);
+            draftSaveTimer = setTimeout(() => {
+                const payload = {
+                    title: document.getElementById('entryTitle').value,
+                    content: document.getElementById('entryContent').value,
+                    emoji: selectedEmoji,
+                    weather: selectedWeather,
+                    location: document.getElementById('entryLocation').value,
+                    tags: document.getElementById('entryTags').value,
+                    starred: selectedStarred,
+                    savedAt: Date.now()
+                };
+                if (!payload.title.trim() && !payload.content.trim()) {
+                    localStorage.removeItem(getDraftKey());
+                    document.getElementById('draftStatusHint').textContent = '输入时自动暂存草稿';
+                    return;
+                }
+                try {
+                    localStorage.setItem(getDraftKey(), JSON.stringify(payload));
+                    const t = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    document.getElementById('draftStatusHint').textContent = `草稿已于 ${t} 自动暂存`;
+                } catch (e) {}
+            }, 500);
+        }
+        function clearDraft() {
+            if (draftSaveTimer) { clearTimeout(draftSaveTimer); draftSaveTimer = null; }
+            if (currentUser) localStorage.removeItem(getDraftKey());
+            document.getElementById('draftNotice').classList.remove('show');
+        }
+        function discardDraft() {
+            clearDraft();
+            document.getElementById('entryTitle').value = '';
+            document.getElementById('entryContent').value = '';
+            document.getElementById('entryLocation').value = '';
+            document.getElementById('entryTags').value = '';
+            selectedWeather = '';
+            selectedStarred = false;
+            setSelectedEmoji('📝', false);
+            renderWeatherSelector();
+            document.getElementById('entryStarBtn').classList.remove('active');
+            document.getElementById('entryStarBtn').textContent = '☆ 收藏这一篇';
+            updateWordCount();
+            document.getElementById('draftStatusHint').textContent = '草稿已清空';
+        }
+
+        // ── 照片压缩与选择 ──
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxSize = 1280;
+                        let w = img.width, h = img.height;
+                        if (w > maxSize || h > maxSize) {
+                            const r = Math.min(maxSize / w, maxSize / h);
+                            w = Math.round(w * r);
+                            h = Math.round(h * r);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        function handlePhotoSelect(input) {
+            const files = input.files;
+            if (!files.length) return;
+            const remain = 9 - pendingPhotos.length;
+            if (remain <= 0) { showToast('最多上传 9 张照片', 'error'); input.value = ''; return; }
+            const list = Array.prototype.slice.call(files, 0, remain);
+            Promise.all(list.map(compressImage)).then(results => {
+                results.forEach(dataUrl => {
+                    if (pendingPhotos.length >= 9) return;
+                    pendingPhotos.push({ id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), dataUrl });
+                });
+                renderPhotoPreview();
+            }).catch(() => showToast('部分照片读取失败', 'error'));
+            input.value = '';
+        }
+        function renderPhotoPreview() {
+            const grid = document.getElementById('photoPreviewGrid');
+            let html = pendingPhotos.map((p, i) =>
+                `<div class="photo-preview-item"><img src="${p.dataUrl}" alt="照片"><button type="button" class="photo-remove" onclick="removePendingPhoto(${i})" title="删除">×</button></div>`
+            ).join('');
+            if (pendingPhotos.length < 9 && pendingPhotos.length > 0) {
+                html += `<div class="photo-add-tile" onclick="document.getElementById('photoInput').click()"><span style="font-size:22px">＋</span>添加</div>`;
+            }
+            grid.innerHTML = html;
+        }
+        function removePendingPhoto(i) {
+            pendingPhotos.splice(i, 1);
+            renderPhotoPreview();
+        }
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('photoLightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('photoLightbox').classList.remove('active');
+        }
+
+        // ── 启动与认证 ──
+        window.onload = function () {
+            loadDarkMode();
+            renderEmojiTabs();
+            renderEmojiGrid();
+            renderWeatherSelector();
+            renderTagPresets();
+            initBookSwipe();
+            const savedUser = localStorage.getItem('currentDiaryUser');
+            if (savedUser && users[savedUser]) {
+                currentUser = savedUser;
+                showApp();
+            }
+        };
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            if (!username || !password) { showError('loginError', '请填写账号和密码'); return; }
+            if (users[username] && users[username].password === password) {
+                currentUser = username;
+                localStorage.setItem('currentDiaryUser', username);
+                showApp();
+            } else {
+                showError('loginError', '账号或密码错误');
+            }
+        }
+        function handleRegister() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+            if (!username || !password) { showError('regError', '请填写完整信息'); return; }
+            if (users[username]) { showError('regError', '该账号已存在'); return; }
+            if (password !== confirm) { showError('regError', '两次密码不一致'); return; }
+            users[username] = { password, entries: {} };
+            saveUsers();
+            currentUser = username;
+            localStorage.setItem('currentDiaryUser', username);
+            showApp();
+        }
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 3000);
+        }
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+        function showLogin() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentDiaryUser');
+            location.reload();
+        }
+        function showApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appPage').style.display = 'block';
+            document.getElementById('displayUsername').textContent = currentUser;
+            document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+            refreshAll();
+        }
+        function refreshAll() {
+            renderCalendar();
+            renderStats();
+            renderMemories();
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+
+        // ── 数据读取 ──
+        function getAllEntriesMap() {
+            if (!currentUser || !users[currentUser]) return {};
+            return users[currentUser].entries || {};
+        }
+        function getMonthEntries(year, month) {
+            const entries = getAllEntriesMap();
+            const result = {};
+            Object.keys(entries).forEach(dateKey => {
+                const [y, m] = dateKey.split('-').map(Number);
+                if (y === year && m === month && entries[dateKey].length) result[dateKey] = entries[dateKey];
+            });
+            return result;
+        }
+        function isFiltering() {
+            return Boolean(searchQuery || filterMode !== 'all' || activeTagFilter);
+        }
+        function getFilteredEntriesMap() {
+            const source = isFiltering()
+                ? getAllEntriesMap()
+                : getMonthEntries(currentDate.getFullYear(), currentDate.getMonth() + 1);
+            if (!isFiltering()) return source;
+            const q = searchQuery.toLowerCase();
+            const out = {};
+            Object.keys(source).forEach(dateKey => {
+                const list = (source[dateKey] || []).filter(entry => {
+                    if (filterMode === 'starred' && !entry.starred) return false;
+                    if (filterMode === 'photos' && !(entry.photos && entry.photos.length)) return false;
+                    if (activeTagFilter && !(entry.tags || []).includes(activeTagFilter)) return false;
+                    if (q) {
+                        const hay = [
+                            entry.title || '',
+                            entry.content || '',
+                            entry.location || '',
+                            entry.emoji || '',
+                            dateKey,
+                            (entry.tags || []).join(' ')
+                        ].join(' ').toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+                if (list.length) out[dateKey] = list;
+            });
+            return out;
+        }
+
+        // ── 日历 ──
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            document.getElementById('currentMonth').textContent = `${year}年${month + 1}月`;
+            document.getElementById('diaryMonthTitle').textContent = isFiltering() ? '搜索与筛选结果' : `${month + 1}月手记`;
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startPadding = firstDay.getDay();
+            const daysInMonth = lastDay.getDate();
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            let html = '';
+            const monthEntries = getMonthEntries(year, month + 1);
+            for (let i = startPadding - 1; i >= 0; i--) {
+                html += `<div class="calendar-day other-month"><div class="day-number">${prevMonthLastDay - i}</div></div>`;
+            }
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayEntries = monthEntries[dateKey] || [];
+                const hasEntry = dayEntries.length > 0;
+                const emoji = hasEntry ? dayEntries[dayEntries.length - 1].emoji : '';
+                const hasStar = hasEntry && dayEntries.some(e => e.starred);
+                const isToday = today.getFullYear() === year && today.getMonth() === month && today.getDate() === day;
+                const isSelected = selectedDate === dateKey;
+                let classes = 'calendar-day';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+                html += `<div class="${classes}" onclick="selectDate('${dateKey}')">
+                    ${hasStar ? '<span class="day-star">★</span>' : ''}
+                    <div class="day-number">${day}</div>
+                    ${hasEntry ? `<div class="day-emoji">${escHtml(emoji)}</div>` : ''}
+                </div>`;
+            }
+            const remaining = (7 - ((startPadding + daysInMonth) % 7)) % 7;
+            for (let i = 1; i <= remaining; i++) {
+                html += `<div class="calendar-day other-month"><div class="day-number">${i}</div></div>`;
+            }
+            document.getElementById('calendarGrid').innerHTML = html;
+        }
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            currentBookPage = 0;
+            bookPages = [];
+            renderCalendar();
+            renderStats();
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+        function jumpToToday() {
+            const now = new Date();
+            currentDate = new Date(now.getFullYear(), now.getMonth(), 1);
+            selectedDate = formatDateKey(now);
+            clearAllFilters(false);
+            refreshAll();
+            const el = document.getElementById(`group-${selectedDate}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function selectDate(dateKey) {
+            selectedDate = dateKey;
+            renderCalendar();
+            const element = document.getElementById(`group-${dateKey}`);
+            if (element && !bookViewMode) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.style.transform = 'scale(1.015)';
+                setTimeout(() => element.style.transform = '', 700);
+            } else {
+                openNewEntry(dateKey);
+            }
+        }
+
+        // ── 统计面板 ──
+        function toggleStatsDetails() {
+            const el = document.getElementById('statsDetails');
+            const open = el.classList.toggle('open');
+            document.getElementById('statsToggleBtn').textContent = open ? '收起' : '心情与标签';
+        }
+        function computeStreak(entriesMap) {
+            const dates = Object.keys(entriesMap).filter(k => (entriesMap[k] || []).length > 0);
+            if (dates.length === 0) return 0;
+            const dateSet = new Set(dates);
+            let streak = 0;
+            const d = new Date();
+            if (!dateSet.has(formatDateKey(d))) d.setDate(d.getDate() - 1);
+            while (dateSet.has(formatDateKey(d))) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            }
+            return streak;
+        }
+        function renderStats() {
+            const entriesMap = getAllEntriesMap();
+            let totalEntries = 0, totalWords = 0, monthEntriesCount = 0;
+            const moodCounts = {};
+            const tagCounts = {};
+            const curPrefix = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-`;
+            Object.keys(entriesMap).forEach(dk => {
+                (entriesMap[dk] || []).forEach(e => {
+                    totalEntries++;
+                    totalWords += countWords(e.content) + countWords(e.title);
+                    if (dk.startsWith(curPrefix)) monthEntriesCount++;
+                    const em = e.emoji || '📝';
+                    moodCounts[em] = (moodCounts[em] || 0) + 1;
+                    (e.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
+                });
+            });
+            document.getElementById('statTotalEntries').textContent = totalEntries;
+            document.getElementById('statStreak').textContent = computeStreak(entriesMap);
+            document.getElementById('statTotalWords').textContent = totalWords >= 10000 ? (totalWords / 10000).toFixed(1) + 'w' : totalWords;
+            document.getElementById('statMonthEntries').textContent = monthEntriesCount;
+
+            const topMoods = Object.entries(moodCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const maxMood = topMoods.length ? topMoods[0][1] : 1;
+            document.getElementById('moodBars').innerHTML = topMoods.length
+                ? topMoods.map(([em, c]) => `
+                    <div class="mood-bar-row">
+                        <span class="mood-bar-emoji" title="${escHtml(findEmojiLabel(em))}">${escHtml(em)}</span>
+                        <div class="mood-bar-track"><div class="mood-bar-fill" style="width:${Math.round(c / maxMood * 100)}%"></div></div>
+                        <span class="mood-bar-count">${c} 篇</span>
+                    </div>`).join('')
+                : '<div style="font-size:0.78em;color:var(--ink-light)">暂无记录</div>';
+
+            const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+            document.getElementById('tagCloud').innerHTML = sortedTags.length
+                ? sortedTags.map(([t, c]) =>
+                    `<span class="tag-pill${activeTagFilter === t ? ' active' : ''}" data-tag="${escHtml(t)}" onclick="toggleTagFilter(this.dataset.tag)">#${escHtml(t)} <span style="opacity:0.7">${c}</span></span>`
+                ).join('')
+                : '<div style="font-size:0.78em;color:var(--ink-light)">写日记时加标签即可汇总在这里</div>';
+        }
+
+        // ── 那年今日 / 往日回顾 ──
+        function renderMemories() {
+            const card = document.getElementById('memoriesCard');
+            const listEl = document.getElementById('memoriesList');
+            const entriesMap = getAllEntriesMap();
+            const now = new Date();
+            const mmdd = `-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const curYear = now.getFullYear();
+            const memories = [];
+            Object.keys(entriesMap).sort().reverse().forEach(dk => {
+                const [y, m, d] = dk.split('-').map(Number);
+                if (dk.endsWith(mmdd) && y < curYear) {
+                    (entriesMap[dk] || []).forEach(e => memories.push({ dateKey: dk, entry: e, label: `${curYear - y} 年前的今天` }));
+                }
+            });
+            // 若往年今日为空，看看上个月今天是否有记录
+            if (memories.length === 0) {
+                const prev = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+                const prevKey = formatDateKey(prev);
+                if (prev.getMonth() !== now.getMonth() && entriesMap[prevKey]) {
+                    entriesMap[prevKey].forEach(e => memories.push({ dateKey: prevKey, entry: e, label: '一个月前的今天' }));
+                }
+            }
+            if (memories.length === 0) { card.classList.remove('show'); return; }
+            listEl.innerHTML = memories.slice(0, 3).map(m =>
+                `<div class="memory-item" onclick="viewEntry('${m.dateKey}','${escHtml(m.entry.id)}')">
+                    <span style="font-size:1.5em">${escHtml(m.entry.emoji || '📝')}</span>
+                    <div style="flex:1;min-width:0">
+                        <div style="font-weight:600;font-size:0.9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(m.entry.title || '无标题')}</div>
+                        <div style="font-size:0.78em;color:var(--ink-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml((m.entry.content || '').slice(0, 48))}</div>
+                    </div>
+                    <span class="memory-badge">${escHtml(m.label)}</span>
+                </div>`
+            ).join('');
+            card.classList.add('show');
+        }
+
+        // ── 搜索与筛选 ──
+        function onSearchInput() {
+            const input = document.getElementById('searchInput');
+            searchQuery = input.value.trim();
+            document.getElementById('searchClear').classList.toggle('show', Boolean(searchQuery));
+            currentBookPage = 0;
+            renderCalendar();
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            onSearchInput();
+        }
+        function setFilterMode(mode) {
+            filterMode = mode;
+            document.querySelectorAll('.filter-chip[data-filter]').forEach(el => {
+                el.classList.toggle('active', el.dataset.filter === mode);
+            });
+            currentBookPage = 0;
+            renderCalendar();
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+        function toggleTagFilter(tag) {
+            activeTagFilter = (activeTagFilter === tag) ? '' : tag;
+            renderTagFilterChip();
+            renderStats();
+            currentBookPage = 0;
+            renderCalendar();
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+        function renderTagFilterChip() {
+            const wrap = document.getElementById('activeTagFilterWrap');
+            wrap.innerHTML = activeTagFilter
+                ? `<button class="filter-chip active" data-tag="${escHtml(activeTagFilter)}" onclick="toggleTagFilter(this.dataset.tag)">#${escHtml(activeTagFilter)} ×</button>`
+                : '';
+        }
+        function clearAllFilters(rerender = true) {
+            searchQuery = '';
+            filterMode = 'all';
+            activeTagFilter = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchClear').classList.remove('show');
+            document.querySelectorAll('.filter-chip[data-filter]').forEach(el => el.classList.toggle('active', el.dataset.filter === 'all'));
+            renderTagFilterChip();
+            if (rerender) refreshAll();
+        }
+
+        // ── 日记列表渲染 ──
+        function renderDiaryList() {
+            const entries = getFilteredEntriesMap();
+            const sortedDates = Object.keys(entries).sort().reverse();
+            let count = 0;
+            sortedDates.forEach(dk => { count += entries[dk].length; });
+            document.getElementById('filterStatus').textContent = isFiltering() ? `跨月共找到 ${count} 篇` : `本月 ${count} 篇`;
+
+            if (sortedDates.length === 0) {
+                document.getElementById('diaryList').innerHTML = isFiltering()
+                    ? `<div class="empty-state fade-in"><div class="empty-emoji">🔍</div><div class="empty-text">没有找到符合条件的日记</div><button class="btn btn-secondary compact" style="margin-top:12px" onclick="clearAllFilters()">清除筛选</button></div>`
+                    : `<div class="empty-state fade-in"><div class="empty-emoji">🌿</div><div class="empty-text">这个月还没有记录</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>`;
+                return;
+            }
+            let html = '';
+            sortedDates.forEach(dateKey => {
+                const [y, m, d] = dateKey.split('-').map(Number);
+                const dayEntries = [...entries[dateKey]].sort((a, b) => b.timestamp - a.timestamp);
+                const badgeText = isFiltering() ? `${y}年${m}月${d}日` : `${m}月${d}日`;
+                html += `<div class="date-group fade-in" id="group-${dateKey}">
+                    <div class="date-header">
+                        <span class="date-badge">${badgeText}</span>
+                        <span class="date-weekday">${getWeekdayName(dateKey)}</span>
+                    </div>
+                    <div class="entries-list">`;
+                dayEntries.forEach(entry => {
+                    const time = new Date(entry.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    const wc = countWords(entry.content);
+                    const tagsHtml = (entry.tags || []).map(t => `<span class="entry-tag-chip">#${escHtml(t)}</span>`).join('');
+                    const photoCount = (entry.photos || []).length;
+                    const thumbsId = `thumbs-${dateKey}-${entry.id}`.replace(/[^a-zA-Z0-9_-]/g, '');
+                    html += `<div class="entry-card" onclick="viewEntry('${dateKey}','${escHtml(entry.id)}')">
+                        <div class="entry-emoji">${escHtml(entry.emoji || '📝')}</div>
+                        <div class="entry-content">
+                            <div class="entry-title-row">
+                                ${entry.starred ? '<span class="entry-star" title="已收藏">★</span>' : ''}
+                                <span class="entry-title">${escHtml(entry.title || '无标题')}</span>
+                                ${photoCount ? `<span class="entry-photo-badge">📷 ${photoCount}</span>` : ''}
+                            </div>
+                            <div class="entry-preview">${escHtml(entry.content || '')}</div>
+                            ${(entry.weather || entry.location || tagsHtml) ? `<div class="entry-meta-row">
+                                ${entry.weather ? `<span>${escHtml(entry.weather)}</span>` : ''}
+                                ${entry.location ? `<span>📍 ${escHtml(entry.location)}</span>` : ''}
+                                ${tagsHtml}
+                            </div>` : ''}
+                            ${photoCount ? `<div class="entry-thumbs" id="${thumbsId}"></div>` : ''}
+                        </div>
+                        <div class="entry-side">
+                            <div class="entry-time">${time}</div>
+                            <div class="entry-wordcount">${wc} 字</div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div></div>`;
+            });
+            document.getElementById('diaryList').innerHTML = html;
+
+            // 异步加载列表缩略图（最多 3 张）
+            sortedDates.forEach(dateKey => {
+                entries[dateKey].forEach(entry => {
+                    const ids = (entry.photos || []).slice(0, 3);
+                    if (!ids.length) return;
+                    const thumbsId = `thumbs-${dateKey}-${entry.id}`.replace(/[^a-zA-Z0-9_-]/g, '');
+                    Promise.all(ids.map(getPhotoFromDB)).then(urls => {
+                        const box = document.getElementById(thumbsId);
+                        if (!box) return;
+                        box.innerHTML = urls.filter(Boolean).map(src => `<img src="${src}" alt="缩略图">`).join('');
+                    }).catch(() => {});
+                });
+            });
+        }
+
+        // ── 新建 / 编辑 / 保存 / 删除 ──
+        function openNewEntry(dateKey) {
+            editingEntryId = null;
+            if (dateKey) selectedDate = dateKey;
+            else if (!selectedDate) selectedDate = formatDateKey(new Date());
+            document.getElementById('modalTitle').textContent = '写下今天的心情';
+            document.getElementById('entryDateLabel').textContent = `${selectedDate} ${getWeekdayName(selectedDate)}`;
+            document.getElementById('draftNotice').classList.remove('show');
+            document.getElementById('draftStatusHint').textContent = '输入时自动暂存草稿';
+
+            let draft = null;
+            try { draft = JSON.parse(localStorage.getItem(getDraftKey()) || 'null'); } catch (e) {}
+            if (draft && (draft.title || draft.content)) {
+                document.getElementById('entryTitle').value = draft.title || '';
+                document.getElementById('entryContent').value = draft.content || '';
+                document.getElementById('entryLocation').value = draft.location || '';
+                document.getElementById('entryTags').value = draft.tags || '';
+                selectedWeather = draft.weather || '';
+                selectedStarred = !!draft.starred;
+                setSelectedEmoji(draft.emoji || '📝', false);
+                document.getElementById('draftNotice').classList.add('show');
+            } else {
+                document.getElementById('entryTitle').value = '';
+                document.getElementById('entryContent').value = '';
+                document.getElementById('entryLocation').value = '';
+                document.getElementById('entryTags').value = '';
+                selectedWeather = '';
+                selectedStarred = false;
+                setSelectedEmoji('📝', false);
+            }
+            renderEmojiTabs();
+            renderEmojiGrid();
+            renderWeatherSelector();
+            document.getElementById('entryStarBtn').classList.toggle('active', selectedStarred);
+            document.getElementById('entryStarBtn').textContent = selectedStarred ? '⭐ 已收藏这一篇' : '☆ 收藏这一篇';
+            updateWordCount();
+            pendingPhotos = [];
+            renderPhotoPreview();
+            document.getElementById('entryModal').classList.add('active');
+        }
+
+        async function saveEntry() {
+            const title = document.getElementById('entryTitle').value.trim();
+            const content = document.getElementById('entryContent').value.trim();
+            const location = document.getElementById('entryLocation').value.trim();
+            const tags = parseTags(document.getElementById('entryTags').value);
+            if (!content) { showToast('请写下一些内容再保存吧', 'error'); return; }
+            if (!users[currentUser].entries) users[currentUser].entries = {};
+            if (!users[currentUser].entries[selectedDate]) users[currentUser].entries[selectedDate] = [];
+
+            const photoIds = [];
+            try {
+                for (let i = 0; i < pendingPhotos.length; i++) {
+                    await savePhotoToDB(pendingPhotos[i].id, pendingPhotos[i].dataUrl);
+                    photoIds.push(pendingPhotos[i].id);
+                }
+            } catch (e) {
+                console.error('照片保存失败', e);
+                showToast('部分照片保存失败，文字已保存', 'error');
+            }
+
+            if (editingEntryId) {
+                const entry = users[currentUser].entries[selectedDate].find(e => e.id === editingEntryId);
+                if (entry) {
+                    const oldIds = entry.photos || [];
+                    oldIds.filter(id => !photoIds.includes(id)).forEach(deletePhotoFromDB);
+                    entry.title = title;
+                    entry.content = content;
+                    entry.emoji = selectedEmoji;
+                    entry.weather = selectedWeather;
+                    entry.location = location;
+                    entry.tags = tags;
+                    entry.starred = selectedStarred;
+                    entry.photos = photoIds;
+                    entry.updatedAt = Date.now();
+                }
+            } else {
+                users[currentUser].entries[selectedDate].push({
+                    id: Date.now().toString(),
+                    title,
+                    content,
+                    emoji: selectedEmoji,
+                    weather: selectedWeather,
+                    location,
+                    tags,
+                    starred: selectedStarred,
+                    timestamp: Date.now(),
+                    photos: photoIds
+                });
+                clearDraft();
+            }
+            pushRecentEmoji(selectedEmoji);
+            saveUsers();
+            pendingPhotos = [];
+            renderPhotoPreview();
+            closeModal();
+            refreshAll();
+            showToast(editingEntryId ? '已更新这篇日记 ✨' : '已保存到日记本 📖');
+        }
+
+        function viewEntry(dateKey, entryId) {
+            const list = (users[currentUser].entries || {})[dateKey] || [];
+            const entry = list.find(e => e.id === entryId);
+            if (!entry) return;
+            viewingEntryId = entryId;
+            selectedDate = dateKey;
+            const [y, m, d] = dateKey.split('-').map(Number);
+            const timeStr = new Date(entry.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('detailDate').innerHTML =
+                `<span style="font-size:1.5em">${escHtml(entry.emoji || '📝')}</span> ${y}年${m}月${d}日 ${getWeekdayName(dateKey)} · ${timeStr}${entry.weather ? ` · ${escHtml(entry.weather)}` : ''}`;
+            document.getElementById('detailTitle').textContent = entry.title || '无标题';
+            const metaParts = [];
+            if (entry.location) metaParts.push(`<span class="entry-tag-chip">📍 ${escHtml(entry.location)}</span>`);
+            (entry.tags || []).forEach(t => metaParts.push(`<span class="entry-tag-chip">#${escHtml(t)}</span>`));
+            metaParts.push(`<span class="entry-tag-chip">${countWords(entry.content)} 字</span>`);
+            document.getElementById('detailMetaTags').innerHTML = metaParts.join('');
+            document.getElementById('detailContent').textContent = entry.content || '';
+            const starBtn = document.getElementById('detailStarBtn');
+            starBtn.textContent = entry.starred ? '⭐ 已收藏' : '☆ 收藏';
+            const photosBox = document.getElementById('detailPhotos');
+            photosBox.innerHTML = '';
+            const ids = entry.photos || [];
+            if (ids.length) {
+                Promise.all(ids.map(getPhotoFromDB)).then(dataUrls => {
+                    photosBox.innerHTML = dataUrls.filter(Boolean).map(src => `<img src="${src}" onclick="openLightbox(this.src)" alt="照片">`).join('');
+                });
+            }
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function toggleDetailStar() {
+            const list = (users[currentUser].entries || {})[selectedDate] || [];
+            const entry = list.find(e => e.id === viewingEntryId);
+            if (!entry) return;
+            entry.starred = !entry.starred;
+            saveUsers();
+            document.getElementById('detailStarBtn').textContent = entry.starred ? '⭐ 已收藏' : '☆ 收藏';
+            refreshAll();
+            showToast(entry.starred ? '已加入收藏 ⭐' : '已取消收藏');
+        }
+
+        function editEntry() {
+            const list = (users[currentUser].entries || {})[selectedDate] || [];
+            const entry = list.find(e => e.id === viewingEntryId);
+            if (!entry) return;
+            editingEntryId = viewingEntryId;
+            document.getElementById('draftNotice').classList.remove('show');
+            document.getElementById('draftStatusHint').textContent = '编辑现有日记';
+            document.getElementById('modalTitle').textContent = '编辑日记';
+            document.getElementById('entryDateLabel').textContent = `${selectedDate} ${getWeekdayName(selectedDate)}`;
+            document.getElementById('entryTitle').value = entry.title || '';
+            document.getElementById('entryContent').value = entry.content || '';
+            document.getElementById('entryLocation').value = entry.location || '';
+            document.getElementById('entryTags').value = (entry.tags || []).join(' ');
+            selectedWeather = entry.weather || '';
+            selectedStarred = !!entry.starred;
+            setSelectedEmoji(entry.emoji || '📝', false);
+            renderEmojiTabs();
+            renderEmojiGrid();
+            renderWeatherSelector();
+            document.getElementById('entryStarBtn').classList.toggle('active', selectedStarred);
+            document.getElementById('entryStarBtn').textContent = selectedStarred ? '⭐ 已收藏这一篇' : '☆ 收藏这一篇';
+            updateWordCount();
+            pendingPhotos = [];
+            const ids = entry.photos || [];
+            if (ids.length) {
+                Promise.all(ids.map(id => getPhotoFromDB(id).then(dataUrl => dataUrl ? { id, dataUrl } : null)))
+                    .then(results => { pendingPhotos = results.filter(Boolean); renderPhotoPreview(); });
+            } else {
+                renderPhotoPreview();
+            }
+            closeDetailModal();
+            document.getElementById('entryModal').classList.add('active');
+        }
+
+        function deleteEntry() {
+            if (!confirm('确定要删除这篇日记吗？删除后无法恢复。')) return;
+            const list = (users[currentUser].entries || {})[selectedDate] || [];
+            const entry = list.find(e => e.id === viewingEntryId);
+            (entry ? (entry.photos || []) : []).forEach(deletePhotoFromDB);
+            users[currentUser].entries[selectedDate] = list.filter(e => e.id !== viewingEntryId);
+            if (users[currentUser].entries[selectedDate].length === 0) delete users[currentUser].entries[selectedDate];
+            saveUsers();
+            closeDetailModal();
+            refreshAll();
+            showToast('已删除日记');
+        }
+
+        function closeModal() { document.getElementById('entryModal').classList.remove('active'); }
+        function closeDetailModal() { document.getElementById('detailModal').classList.remove('active'); }
+        function closeExportModal() { document.getElementById('exportModal').classList.remove('active'); }
+
+        // ── 导出 / 备份 / 导入 / 修改密码 ──
+        function openExportModal() {
+            populateExportMonths();
+            updateExportSummary();
+            document.getElementById('oldPwdInput').value = '';
+            document.getElementById('newPwdInput').value = '';
+            document.getElementById('exportModal').classList.add('active');
+        }
+        function populateExportMonths() {
+            const entriesMap = getAllEntriesMap();
+            const monthsSet = new Set();
+            Object.keys(entriesMap).forEach(dk => {
+                if ((entriesMap[dk] || []).length > 0) monthsSet.add(dk.slice(0, 7));
+            });
+            const curMonthKey = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
+            monthsSet.add(curMonthKey);
+            const sorted = Array.from(monthsSet).sort().reverse();
+            const sel = document.getElementById('exportMonthSelect');
+            sel.innerHTML = sorted.map(mk => {
+                const [y, m] = mk.split('-').map(Number);
+                let cnt = 0;
+                Object.keys(entriesMap).forEach(dk => { if (dk.startsWith(mk + '-')) cnt += entriesMap[dk].length; });
+                return `<option value="${mk}">${y}年${m}月（${cnt} 篇）</option>`;
+            }).join('');
+            sel.value = curMonthKey;
+        }
+        function setExportScope(scope) {
+            exportScope = scope;
+            document.getElementById('scopeAllCard').classList.toggle('active', scope === 'all');
+            document.getElementById('scopeMonthCard').classList.toggle('active', scope === 'month');
+            document.getElementById('exportMonthSelectWrap').style.display = scope === 'month' ? 'block' : 'none';
+            updateExportSummary();
+        }
+        function setExportFormat(fmt) {
+            exportFormat = fmt;
+            document.querySelectorAll('.format-opt').forEach(el => el.classList.toggle('active', el.dataset.fmt === fmt));
+        }
+        function getExportEntriesData() {
+            const entriesMap = getAllEntriesMap();
+            const selectedMonth = document.getElementById('exportMonthSelect').value;
+            const out = {};
+            Object.keys(entriesMap).sort().forEach(dk => {
+                if (!entriesMap[dk] || !entriesMap[dk].length) return;
+                if (exportScope === 'month' && !dk.startsWith(selectedMonth + '-')) return;
+                out[dk] = entriesMap[dk].slice().sort((a, b) => a.timestamp - b.timestamp);
+            });
+            return out;
+        }
+        function updateExportSummary() {
+            const data = getExportEntriesData();
+            let entryCount = 0, wordCount = 0, photoCount = 0;
+            const dates = Object.keys(data);
+            dates.forEach(dk => {
+                data[dk].forEach(e => {
+                    entryCount++;
+                    wordCount += countWords(e.content) + countWords(e.title);
+                    photoCount += (e.photos || []).length;
+                });
+            });
+            const scopeLabel = exportScope === 'all' ? '全部记录' : `${document.getElementById('exportMonthSelect').value} 月`;
+            document.getElementById('exportSummary').textContent = entryCount
+                ? `范围：${scopeLabel} · 共 ${dates.length} 天 / ${entryCount} 篇日记 / ${wordCount} 字 / ${photoCount} 张照片`
+                : `范围：${scopeLabel} · 暂无可导出的日记`;
+            document.getElementById('btnDoExport').disabled = entryCount === 0;
+            document.getElementById('btnDoExport').style.opacity = entryCount === 0 ? '0.5' : '1';
+        }
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        async function collectPhotosMap(data, includePhotos) {
+            const map = {};
+            if (!includePhotos) return map;
+            const ids = [];
+            Object.keys(data).forEach(dk => data[dk].forEach(e => (e.photos || []).forEach(id => ids.push(id))));
+            const unique = Array.from(new Set(ids));
+            await Promise.all(unique.map(async id => {
+                try {
+                    const dataUrl = await getPhotoFromDB(id);
+                    if (dataUrl) map[id] = dataUrl;
+                } catch (e) {}
+            }));
+            return map;
+        }
+        function buildExportMarkdown(data, scopeTitle) {
+            const lines = [`# 暖心手账 · ${scopeTitle}`, `> 账号：${currentUser}　导出时间：${new Date().toLocaleString('zh-CN')}`, ''];
+            Object.keys(data).sort().forEach(dk => {
+                const [y, m, d] = dk.split('-').map(Number);
+                lines.push(`## ${y}年${m}月${d}日 ${getWeekdayName(dk)}`, '');
+                data[dk].forEach(e => {
+                    const time = new Date(e.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    const meta = [`${e.emoji || '📝'} ${time}`];
+                    if (e.weather) meta.push(e.weather);
+                    if (e.location) meta.push(`📍${e.location}`);
+                    if (e.starred) meta.push('⭐收藏');
+                    if ((e.tags || []).length) meta.push(e.tags.map(t => `#${t}`).join(' '));
+                    lines.push(`### ${e.title || '无标题'}`);
+                    lines.push(`*${meta.join(' · ')}*`, '');
+                    lines.push(e.content || '', '');
+                    if ((e.photos || []).length) lines.push(`> *（包含 ${e.photos.length} 张照片，如需保留照片请选择 HTML 或 JSON 格式导出）*`, '');
+                });
+                lines.push('---', '');
+            });
+            return lines.join('\n');
+        }
+        function buildExportText(data, scopeTitle) {
+            const lines = [`暖心手账 · ${scopeTitle}`, `账号：${currentUser}    导出时间：${new Date().toLocaleString('zh-CN')}`, '='.repeat(48), ''];
+            Object.keys(data).sort().forEach(dk => {
+                const [y, m, d] = dk.split('-').map(Number);
+                lines.push(`【${y}年${m}月${d}日 ${getWeekdayName(dk)}】`);
+                data[dk].forEach(e => {
+                    const time = new Date(e.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    const meta = [`${e.emoji || '📝'} ${time}`];
+                    if (e.weather) meta.push(e.weather);
+                    if (e.location) meta.push(e.location);
+                    if (e.starred) meta.push('★收藏');
+                    if ((e.tags || []).length) meta.push(e.tags.map(t => '#' + t).join(' '));
+                    lines.push(`${e.title || '无标题'}  (${meta.join(' | ')})`);
+                    lines.push(e.content || '');
+                    if ((e.photos || []).length) lines.push(`[含 ${e.photos.length} 张照片]`);
+                    lines.push('');
+                });
+                lines.push('-'.repeat(48), '');
+            });
+            return lines.join('\n');
+        }
+        function buildExportHtml(data, scopeTitle, photosMap) {
+            let body = '';
+            Object.keys(data).sort().forEach(dk => {
+                const [y, m, d] = dk.split('-').map(Number);
+                body += `<section class="day"><h2>${y}年${m}月${d}日 <span>${getWeekdayName(dk)}</span></h2>`;
+                data[dk].forEach(e => {
+                    const time = new Date(e.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                    const tags = (e.tags || []).map(t => `<span class="tag">#${escHtml(t)}</span>`).join('');
+                    const imgs = (e.photos || []).map(id => photosMap[id] ? `<img src="${photosMap[id]}" alt="照片">` : '').join('');
+                    body += `<article class="entry">
+                        <div class="meta">
+                            <span class="emoji">${escHtml(e.emoji || '📝')}</span>
+                            <span>${time}</span>
+                            ${e.weather ? `<span>${escHtml(e.weather)}</span>` : ''}
+                            ${e.location ? `<span>📍 ${escHtml(e.location)}</span>` : ''}
+                            ${e.starred ? `<span>⭐ 收藏</span>` : ''}
+                            ${tags}
+                        </div>
+                        <h3>${escHtml(e.title || '无标题')}</h3>
+                        <div class="content">${escHtml(e.content || '')}</div>
+                        ${imgs ? `<div class="photos">${imgs}</div>` : ''}
+                    </article>`;
+                });
+                body += `</section>`;
+            });
+            return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>暖心手账 - ${escHtml(scopeTitle)}</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Noto Serif SC","Songti SC",serif;background:#FDF8F0;color:#4A4036;margin:0;padding:36px 20px;line-height:1.9}
+.wrap{max-width:780px;margin:0 auto;background:#FFFEF9;padding:48px 52px;border-radius:16px;box-shadow:0 6px 28px rgba(74,64,54,0.1);border:1px solid #F2E7D5}
+h1{text-align:center;font-size:2.1em;margin:0 0 6px;letter-spacing:3px}
+.sub{text-align:center;color:#8C7B6B;font-size:0.9em;margin-bottom:32px;padding-bottom:18px;border-bottom:2px dashed #EEDEC9}
+.day{margin-bottom:30px;page-break-inside:avoid}
+.day h2{font-size:1.25em;color:#4A4036;border-left:4px solid #D4A574;padding-left:12px;margin:0 0 14px}
+.day h2 span{font-size:0.78em;color:#8C7B6B;font-weight:400;margin-left:8px}
+.entry{background:#FDF8F0;border:1px solid #F2E7D5;border-radius:12px;padding:18px 22px;margin-bottom:14px;page-break-inside:avoid}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82em;color:#8C7B6B;margin-bottom:8px}
+.emoji{font-size:1.4em}.tag{background:#FFFEF9;border:1px solid #EEDEC9;padding:1px 8px;border-radius:999px}
+h3{margin:0 0 8px;font-size:1.12em}
+.content{white-space:pre-wrap;word-break:break-word;font-size:0.98em}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid #EEDEC9}
+@media print{body{background:#fff;padding:0}.wrap{box-shadow:none;border:none;padding:16px}}
+</style></head><body><div class="wrap">
+<h1>📖 暖心手账</h1>
+<div class="sub">${escHtml(scopeTitle)} · 账号：${escHtml(currentUser)} · 导出于 ${new Date().toLocaleString('zh-CN')}</div>
+${body}
+</div></body></html>`;
+        }
+        async function performExport() {
+            const data = getExportEntriesData();
+            if (Object.keys(data).length === 0) { showToast('当前范围没有可导出的日记', 'error'); return; }
+            const includePhotos = document.getElementById('exportIncludePhotos').checked;
+            const monthVal = document.getElementById('exportMonthSelect').value;
+            const scopeTitle = exportScope === 'all' ? '全部日记' : `${monthVal.replace('-', '年')}月日记`;
+            const stamp = formatDateKey(new Date()).replace(/-/g, '');
+            const baseName = `暖心手账_${exportScope === 'all' ? '全部日记' : monthVal}_${stamp}`;
+            showToast('正在生成导出文件...');
+            if (exportFormat === 'html') {
+                const photosMap = await collectPhotosMap(data, includePhotos);
+                downloadFile(`${baseName}.html`, buildExportHtml(data, scopeTitle, photosMap), 'text/html;charset=utf-8');
+                showToast('HTML 已导出！打开后可打印另存为 PDF');
+            } else if (exportFormat === 'md') {
+                downloadFile(`${baseName}.md`, buildExportMarkdown(data, scopeTitle), 'text/markdown;charset=utf-8');
+                showToast('Markdown 日记已导出');
+            } else if (exportFormat === 'txt') {
+                downloadFile(`${baseName}.txt`, buildExportText(data, scopeTitle), 'text/plain;charset=utf-8');
+                showToast('纯文本日记已导出');
+            } else if (exportFormat === 'json') {
+                const photosMap = await collectPhotosMap(data, includePhotos);
+                const payload = {
+                    app: '暖心手账',
+                    version: 2,
+                    exportedAt: new Date().toISOString(),
+                    username: currentUser,
+                    scope: exportScope === 'all' ? 'all' : monthVal,
+                    includePhotos,
+                    entries: data,
+                    photos: photosMap
+                };
+                downloadFile(`${baseName}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+                showToast('完整备份 JSON 已导出');
+            }
+        }
+        async function handleImportBackup(input) {
+            const file = input.files[0];
+            input.value = '';
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed || typeof parsed.entries !== 'object') {
+                    showToast('不是有效的暖心手账备份文件', 'error');
+                    return;
+                }
+                if (!users[currentUser].entries) users[currentUser].entries = {};
+                let addedEntries = 0, addedPhotos = 0;
+                const photosObj = parsed.photos || {};
+                for (const id of Object.keys(photosObj)) {
+                    if (photosObj[id]) {
+                        await savePhotoToDB(id, photosObj[id]);
+                        addedPhotos++;
+                    }
+                }
+                Object.keys(parsed.entries).forEach(dk => {
+                    const incoming = Array.isArray(parsed.entries[dk]) ? parsed.entries[dk] : [];
+                    if (!users[currentUser].entries[dk]) users[currentUser].entries[dk] = [];
+                    const existingIds = new Set(users[currentUser].entries[dk].map(e => String(e.id)));
+                    incoming.forEach(e => {
+                        if (!e || !e.id) return;
+                        if (existingIds.has(String(e.id))) return;
+                        users[currentUser].entries[dk].push(e);
+                        existingIds.add(String(e.id));
+                        addedEntries++;
+                    });
+                    if (users[currentUser].entries[dk].length === 0) delete users[currentUser].entries[dk];
+                });
+                saveUsers();
+                populateExportMonths();
+                updateExportSummary();
+                refreshAll();
+                showToast(`导入成功：新增 ${addedEntries} 篇日记，恢复 ${addedPhotos} 张照片`);
+            } catch (e) {
+                console.error(e);
+                showToast('导入失败：文件格式不正确', 'error');
+            }
+        }
+        function handleChangePassword() {
+            const oldPwd = document.getElementById('oldPwdInput').value;
+            const newPwd = document.getElementById('newPwdInput').value;
+            if (!oldPwd || !newPwd) { showToast('请填写原密码和新密码', 'error'); return; }
+            if (users[currentUser].password !== oldPwd) { showToast('原密码不正确', 'error'); return; }
+            if (newPwd.length < 4) { showToast('新密码至少需要 4 位', 'error'); return; }
+            users[currentUser].password = newPwd;
+            saveUsers();
+            document.getElementById('oldPwdInput').value = '';
+            document.getElementById('newPwdInput').value = '';
+            showToast('密码已更新');
+        }
+
+        // ── 翻页书本视图（支持照片 & 手机滑动翻页）──
+        function switchView(mode) {
+            bookViewMode = (mode === 'book');
+            currentBookPage = 0;
+            bookPages = [];
+            document.getElementById('btnListView').classList.toggle('active', !bookViewMode);
+            document.getElementById('btnBookView').classList.toggle('active', bookViewMode);
+            document.getElementById('diaryList').style.display = bookViewMode ? 'none' : '';
+            document.getElementById('bookView').classList.toggle('active', bookViewMode);
+            if (bookViewMode) renderBookView();
+            else renderDiaryList();
+        }
+        function buildBookPages() {
+            const entries = getFilteredEntriesMap();
+            const sortedDates = Object.keys(entries).sort();
+            bookPages = sortedDates.map(dateKey => {
+                const [y, m, d] = dateKey.split('-').map(Number);
+                const date = new Date(y, m - 1, d);
+                const dayEntries = [...entries[dateKey]].sort((a, b) => a.timestamp - b.timestamp);
+                return { dateKey, date, dayEntries };
+            });
+        }
+        function renderBookPageContent(pageIndex) {
+            const pageEl = document.getElementById('bookPage');
+            if (bookPages.length === 0 || pageIndex < 0 || pageIndex >= bookPages.length) {
+                pageEl.innerHTML = `<div class="book-empty"><div class="empty-emoji">📖</div><div class="empty-text">这里还没有日记</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>`;
+                return;
+            }
+            const page = bookPages[pageIndex];
+            const d = page.date;
+            const emoji = page.dayEntries[page.dayEntries.length - 1].emoji || '📝';
+            let html = `<div class="page-header">
+                <div class="page-emoji">${escHtml(emoji)}</div>
+                <div class="page-date-label">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 ${getWeekdayName(page.dateKey)}</div>
+                <div class="page-divider"></div>
+            </div><div class="page-entries">`;
+            page.dayEntries.forEach(entry => {
+                const time = new Date(entry.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                const tags = (entry.tags || []).map(t => `<span class="entry-tag-chip">#${escHtml(t)}</span>`).join('');
+                const photoBoxId = `book-photos-${page.dateKey}-${entry.id}`.replace(/[^a-zA-Z0-9_-]/g, '');
+                html += `<div class="page-entry">
+                    <div class="page-entry-title">
+                        ${entry.starred ? '<span class="entry-star">★</span>' : ''}
+                        <span>${escHtml(entry.title || '无标题')}</span>
+                        ${entry.weather ? `<span style="font-size:0.85em">${escHtml(entry.weather)}</span>` : ''}
+                    </div>
+                    <div class="page-entry-content">${escHtml(entry.content || '')}</div>
+                    ${(entry.photos || []).length ? `<div class="detail-photos" id="${photoBoxId}"></div>` : ''}
+                    <div class="page-meta">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${entry.location ? `<span>📍 ${escHtml(entry.location)}</span>` : ''}${tags}</div>
+                        <span>${time} · ${countWords(entry.content)} 字</span>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            pageEl.innerHTML = html;
+
+            page.dayEntries.forEach(entry => {
+                const ids = entry.photos || [];
+                if (!ids.length) return;
+                const photoBoxId = `book-photos-${page.dateKey}-${entry.id}`.replace(/[^a-zA-Z0-9_-]/g, '');
+                Promise.all(ids.map(getPhotoFromDB)).then(urls => {
+                    const box = document.getElementById(photoBoxId);
+                    if (!box) return;
+                    box.innerHTML = urls.filter(Boolean).map(src => `<img src="${src}" onclick="openLightbox(this.src)" alt="照片">`).join('');
+                }).catch(() => {});
+            });
+        }
+        function renderBookView() {
+            buildBookPages();
+            if (bookPages.length === 0) {
+                document.getElementById('bookPage').innerHTML = `<div class="book-empty"><div class="empty-emoji">📖</div><div class="empty-text">${isFiltering() ? '没有符合条件的日记' : '这个月还没有日记'}</div><p style="font-size:0.9em;margin-top:8px">点击"记一笔"开始书写吧</p></div>`;
+                document.getElementById('pageIndicator').textContent = '第 0/0 页';
+                document.getElementById('bookPrevBtn').disabled = true;
+                document.getElementById('bookNextBtn').disabled = true;
+                return;
+            }
+            if (currentBookPage >= bookPages.length) currentBookPage = bookPages.length - 1;
+            if (currentBookPage < 0) currentBookPage = 0;
+            renderBookPageContent(currentBookPage);
+            document.getElementById('pageIndicator').textContent = `第 ${currentBookPage + 1}/${bookPages.length} 页`;
+            document.getElementById('bookPrevBtn').disabled = currentBookPage === 0;
+            document.getElementById('bookNextBtn').disabled = currentBookPage >= bookPages.length - 1;
+        }
+        function flipPage(direction) {
+            if (bookPages.length === 0) return;
+            const newPage = currentBookPage + direction;
+            if (newPage < 0 || newPage >= bookPages.length) return;
+            const book = document.getElementById('book');
+            book.classList.add('flipping-out');
+            setTimeout(() => {
+                currentBookPage = newPage;
+                renderBookPageContent(currentBookPage);
+                document.getElementById('pageIndicator').textContent = `第 ${currentBookPage + 1}/${bookPages.length} 页`;
+                document.getElementById('bookPrevBtn').disabled = currentBookPage === 0;
+                document.getElementById('bookNextBtn').disabled = currentBookPage >= bookPages.length - 1;
+                book.classList.remove('flipping-out');
+                book.classList.add('flipping-in');
+                setTimeout(() => book.classList.remove('flipping-in'), 300);
+            }, 260);
+        }
+        function initBookSwipe() {
+            const book = document.getElementById('book');
+            if (!book) return;
+            book.addEventListener('touchstart', e => {
+                if (!e.touches.length) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+            book.addEventListener('touchend', e => {
+                if (!e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    flipPage(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+
+        // ── 事件绑定与快捷键 ──
+        ['entryModal', 'detailModal', 'exportModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', function (e) {
+                if (e.target === this) this.classList.remove('active');
+            });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeDetailModal();
+                closeExportModal();
+                closeLightbox();
+                return;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                if (document.getElementById('entryModal').classList.contains('active')) {
+                    e.preventDefault();
+                    saveEntry();
+                }
+                return;
+            }
+            if (bookViewMode && !document.getElementById('entryModal').classList.contains('active') && !document.getElementById('exportModal').classList.contains('active')) {
+                const tag = document.activeElement ? document.activeElement.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+                if (e.key === 'ArrowLeft') { e.preventDefault(); flipPage(-1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); flipPage(1); }
+            }
+        });
     </script>
 </body>
 </html>
